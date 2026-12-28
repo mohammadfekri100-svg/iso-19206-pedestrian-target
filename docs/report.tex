@@ -1,0 +1,579 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.2cm, right=2.2cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% پکیج xepersian حتما باید آخرین پکیج باشد
+\usepackage{xepersian}
+\settextfont[Scale=1.05]{XB Zar}
+\setlatintextfont[Scale=0.95]{Times New Roman}
+
+\definecolor{primaryblue}{RGB}{25, 65, 115}
+\definecolor{accentgray}{RGB}{90, 90, 90}
+
+\title{\textbf{\color{primaryblue}راهنمای مطالعه استاندارد \lr{ISO 19206-2:2018} و طراحی مکانیزم آدمک شبیه‌ساز عابر پیاده}}
+\author{گزارش مقدماتی و نقشه راه طراحی}
+\date{}
+
+\begin{document}
+	
+	\maketitle
+	
+	
+	
+	\section{تحلیل فنی استاندارد \lr{ISO 19206-2:2018} و مکانیزم بینایی ماشین}
+	
+	استاندارد \lr{ISO 19206-2:2018} مبنای اصلی آزمون‌های ایمنی در سازمان‌هایی مانند \lr{Euro NCAP} و \lr{NHTSA} برای ارزیابی سیستم‌های ترمز اضطراری خودکار عابر پیاده (\lr{AEB-Pedestrian}) است. هدف این استاندارد، طراحی آدمکی (\lr{Pedestrian Target} یا \lr{PT}) است که هم از نظر فیزیکی و حرکتی شبیه انسان باشد و هم برای سنسورهای خودرو (دوربین، رادار و لیدار) مانند یک عابر واقعی شناسایی شود.
+	
+	\subsection{کالبدشکافی بخش‌های کلیدی استاندارد برای طراحی}
+	
+	\subsubsection{بند ۵: مشخصات ابعادی و فیزیکی (مرد صدک ۵۰ بزرگسال)}
+	مبنای طراحی در این پروژه، یک مرد بالغ با ابعاد میانگین (\lr{50th percentile adult male}) در حالت ایستاده و راه‌رفتن است:
+	\begin{itemize}
+		\item \textbf{ابعاد کلیدی:} قد کل حدود \textbf{۱۸۰۰ میلی‌متر} (با تلرانس مجاز حدود $\pm 50$ میلی‌متر)، ارتفاع مفصل لگن (\lr{Hip}) حدود \textbf{۹۲۰ تا ۹۵۰ میلی‌متر}، عرض شانه حدود \textbf{۴۵۰ تا ۵۰۰ میلی‌متر} و طول کفش حدود \textbf{۲۷۰ میلی‌متر}.
+		\item \textbf{توزیع جرم و ساختار:} در آزمون‌های واقعی، بدنه باید از فوم‌های سبک و ضربه‌پذیر ساخته شود تا در صورت برخورد به خودرو آسیب نزند (\lr{Crashworthiness}). در طراحی مکانیزم، سبک بودن بدنه حیاتی است؛ زیرا کاهش اینرسی پاها و تنه باعث کاهش گشتاور مورد نیاز موتور، کاهش لرزش و افزایش دقت کنترل می‌شود.
+		\item \textbf{پوشش و ویژگی‌های ظاهری (مرتبط با بند ۶):} استاندارد برای آزمون‌های بینایی، لباس خاصی را پیشنهاد می‌دهد (معمولاً تی‌شرت مشکی و شلوار آبی/جین با بازتاب نوری مشخص در طیف مرئی و مادون قرمز نزدیک) تا کنتراست طبیعی با محیط خیابان ایجاد شود.
+	\end{itemize}
+	
+	\subsubsection{پیوست \lr{D} (\lr{Annex D}): سینماتیک راه‌رفتن (\lr{Articulation Properties})}
+	مهم‌ترین بخش مکانیکی پروژه، شبیه‌سازی دقیق الگوی گام‌برداری انسان است:
+	\begin{itemize}
+		\item \textbf{سیکل گام‌برداری (\lr{Gait Cycle}):} یک چرخه کامل از لحظه تماس پاشنه پای راست با زمین (\lr{Heel Strike}) تا تماس بعدی همان پاشنه است ($0\%$ تا $100\%$) و پای چپ دقیقاً با \textbf{۱۸۰ درجه اختلاف فاز} ($50\%$ تأخیر) حرکت می‌کند.
+		\item \textbf{مفاصل مورد نیاز:} در پیوست \lr{D}، نمودار تغییرات زاویه مفصل ران (\lr{Hip}) و مفصل زانو (\lr{Knee}) بر حسب درصد سیکل گام‌برداری مشخص شده است. خم شدن مفصل زانو در فاز نوسان (\lr{Swing Phase}) برای جلوگیری از برخورد پا با زمین و حفظ فرم طبیعی راه‌رفتن ضروری است.
+		\item \textbf{جلوگیری از اثر سُر خوردن (\lr{Moonwalk}):} در سرعت‌های استاندارد آزمون (معمولاً ۵ کیلومتر بر ساعت برای راه‌رفتن معمولی تا ۸ کیلومتر بر ساعت برای راه‌رفتن سریع)، طول گام کامل (\lr{Stride Length}) تقریباً ثابت و حدود ۱.۲ تا ۱.۴ متر در نظر گرفته می‌شود. بنابراین فرکانس حرکت پاها باید مستقیماً از سرعت پیشروی تبعیت کند:
+		\begin{equation}
+			f_{\text{stride}} = \frac{v}{L_{\text{stride}}}
+		\end{equation}
+		\item \textbf{حرکت دست‌ها:} در استاندارد، دست‌ها می‌توانند ثابت (\lr{Posable}) باشند یا به صورت هم‌فاز با پای مخالف (دست راست هم‌زمان با پای چپ) نوسان کنند.
+	\end{itemize}
+	
+	\subsubsection{بند ۷: سیستم حرکت‌دهنده (\lr{Target Carrier})}
+	وظیفه کَریِر، جابه‌جایی خطی آدمک با پروفیل سرعت دقیق و هماهنگ است:
+	\begin{itemize}
+		\item \textbf{پروفیل حرکت نرم:} شتاب‌گیری (\lr{Ramp-up}) و توقف باید با شتاب کنترل‌شده (مانند پروفیل ذوزنقه‌ای یا \lr{S-Curve}) انجام شود تا از لق زدن آدمک و ایجاد نوسان غیرطبیعی جلوگیری گردد.
+		\item \textbf{همگام‌سازی (\lr{Synchronization}):} سیستم کنترل باید موقعیت یا سرعت واقعی کَریِر را (مثلاً توسط انکودر روی چرخ یا موتور) اندازه‌گیری کرده و فرمان سرعت و موقعیت مکانیزم پاها را به‌صورت لحظه‌ای با آن قفل (\lr{Lock}) کند.
+		\item \textbf{اتصال مطمئن:} پایه اتصال آدمک به کَریِر باید ضمن تحمل گشتاور ناشی از شتاب‌گیری، ارتفاع کمی داشته باشد تا در دید سنسورها به‌عنوان یک جسم اضافی مزاحم شناسایی نشود.
+	\end{itemize}
+	
+	\subsection{مکانیزم بینایی ماشین در خودروهای خودران و اعتبارسنجی ماکت}
+	
+	خودروهای خودران و سیستم‌های کمک‌راننده (\lr{ADAS}) برای تشخیص عابر پیاده از تلفیق سنسورها (\lr{Sensor Fusion}) استفاده می‌کنند. در بخش بینایی ماشین (\lr{Computer Vision})، فرآیند تشخیص در سه مرحله اصلی انجام می‌شود:
+	\begin{enumerate}
+		\item \textbf{تشخیص شیء (\lr{Object Detection}):} شبکه‌های عصبی عمیق (مانند خانواده \lr{YOLO} یا \lr{Faster R-CNN}) روی تصاویر دوربین اجرا شده و کادر تشخیص (\lr{Bounding Box}) دور عابر پیاده رسم می‌کنند.
+		\item \textbf{تخمین حالت بدن (\lr{Pose Estimation}):} الگوریتم‌هایی نظیر \lr{YOLOv8-Pose} یا \lr{MediaPipe} نقاط کلیدی اسکلت انسان (شانه، لگن، زانو و مچ پا) را روی تصویر استخراج می‌کنند.
+		\item \textbf{پیش‌بینی قصد عابر (\lr{Intent Prediction}):} اهمیت حرکت پاها در استاندارد \lr{ISO 19206-2} در این مرحله مشخص می‌شود؛ سیستم با ردیابی الگوی راه‌رفتن (و در رادار از طریق اثر میکرو-داپلر ناشی از سرعت متفاوت پاها نسبت به تنه) تشخیص می‌دهد که عابر در حال ورود به مسیر خودرو است یا در حالت سکون قرار دارد.
+	\end{enumerate}
+	
+	\subsubsection{استفاده از مدل‌های آماده برای شبیه‌سازی و گزارش پروژه}
+	برای اعتبارسنجی طراحی در گزارش پروژه، نیازی به پیاده‌سازی الگوریتم بینایی ماشین از صفر نیست. می‌توان از مدل‌های متن‌باز و از پیش آموزش‌دیده (مانند \lr{YOLOv8} یا \lr{YOLO11} در پایتون) استفاده کرد و تصویر ماکت ساخته‌شده (یا حتی انیمیشن رندر سه‌بعدی از نرم‌افزار طراحی) را به عنوان ورودی به آن داد. دو روش اصلی آزمون در جدول~\ref{tab:cv_validation} خلاصه شده است.
+	
+	\begin{table}[h!]
+		\centering
+		\caption{روش‌های اعتبارسنجی ماکت عابر پیاده با استفاده از الگوریتم‌های بینایی ماشین}
+		\label{tab:cv_validation}
+		\renewcommand{\arraystretch}{1.4}
+		\begin{tabular}{|p{3.5cm}|p{4.5cm}|p{6.5cm}|}
+			\hline
+			\textbf{روش آزمون} & \textbf{ورودی به الگوریتم} & \textbf{خروجی و کاربرد در گزارش پروژه} \\ \hline
+			\textbf{۱. تست تشخیص انسان} (\lr{Detection}) & عکس یا ویدیو از ماکت ساخته‌شده (یا رندر سه‌بعدی از \lr{SolidWorks/Blender}) & نمایش نمره اطمینان (\lr{Confidence Score}) در تشخیص کلاس \lr{Person}؛ اثبات انطباق ابعاد و تناسبات بند ۵ با دید سیستم بینایی ماشین. \\ \hline
+			\textbf{۲. اعتبارسنجی سینماتیک} (\lr{Pose Estimation}) & ویدیوی نمای بغل (\lr{Side View}) از حرکت ماکت در حال راه‌رفتن & استخراج خودکار زاویه مفاصل ران و زانو در طول زمان با \lr{YOLOv8-Pose} و مقایسه کمی نمودار آن با نمودار مرجع پیوست \lr{D} استاندارد. \\ \hline
+		\end{tabular}
+	\end{table}
+	
+	
+	
+	\newpage
+	\section{ترجمه کامل فهرست مطالب استاندارد \lr{ISO 19206-2:2018}}
+	در جدول زیر، فهرست مطالب استاندارد (با اصلاح خطاهای تایپی متن اسکن‌شده) به همراه ترجمه فارسی و سطح اهمیت هر بخش برای پروژه شما آورده شده است.
+	
+	\begin{longtable}{p{1.6cm} p{6.2cm} p{5.8cm} p{1.8cm}}
+		\toprule
+		\textbf{بند} & \textbf{عنوان انگلیسی} & \textbf{ترجمه فارسی} & \textbf{اولویت} \\
+		\midrule
+		\endfirsthead
+		\toprule
+		\textbf{بند} & \textbf{عنوان انگلیسی} & \textbf{ترجمه فارسی} & \textbf{اولویت} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		
+		-- & \lr{Foreword} & پیشگفتار & کم \\
+		-- & \lr{Introduction} & مقدمه & متوسط \\
+		1 & \lr{Scope} & دامنه کاربرد & متوسط \\
+		2 & \lr{Normative references} & مراجع الزامی & کم \\
+		3 & \lr{Terms and definitions} & اصطلاحات و تعاریف & متوسط \\
+		4 & \lr{Symbols and abbreviated terms} & نمادها و اختصارات & متوسط \\
+		\midrule
+		\textbf{5} & \textbf{\lr{Pedestrian target specifications}} & \textbf{مشخصات آدمک هدف عابر پیاده} & \textbf{بسیار بالا} \\
+		5.1 & \lr{Pedestrian size} & اندازه عابر پیاده (بزرگسال/کودک) & بسیار بالا \\
+		5.2 & \lr{Dimensions of the targets} & ابعاد دقیق آدمک‌ها & بسیار بالا \\
+		5.3 & \lr{Safety considerations} & ملاحظات ایمنی (برخوردپذیری) & متوسط \\
+		5.4 & \lr{Repairability} & قابلیت تعمیر و تعویض قطعات & بالا \\
+		5.5 & \lr{Environmental conditions} & شرایط محیطی آزمون & کم \\
+		5.6 & \lr{Postures and articulation} & حالات بدنی و حرکت مفاصل & بسیار بالا \\
+		5.6.1 & \lr{General} & کلیات & بالا \\
+		5.6.2 & \lr{Static posture} & حالت ایستاده (ایستا) & بالا \\
+		5.6.3 & \lr{Articulation posture} & حالت مفصلی (در حال راه‌رفتن) & بسیار بالا \\
+		\midrule
+		\textbf{6} & \textbf{\lr{Pedestrian target response to sensing technologies}} & \textbf{پاسخ آدمک به فناوری‌های سنجش} & \textbf{متوسط} \\
+		6.1 & \lr{General} & کلیات & کم \\
+		6.2 & \lr{Optical requirements} & الزامات نوری و بینایی ماشین & متوسط \\
+		6.2.1 & \lr{General} & کلیات & کم \\
+		6.2.2 & \lr{Reference measurements} & اندازه‌گیری‌های مرجع نوری & کم \\
+		6.2.3 & \lr{Colours and clothing} & رنگ‌ها و پوشش (لباس استاندارد) & متوسط \\
+		6.3 & \lr{Radar requirements} & الزامات راداری & کم \\
+		6.3.1 & \lr{General} & کلیات & کم \\
+		6.3.2 & \lr{Reference measurements} & اندازه‌گیری‌های مرجع راداری & کم \\
+		6.3.3 & \lr{Radar cross section (RCS) of PT} & اندازه‌گیری سطح مقطع راداری آدمک & کم \\
+		6.3.4 & \lr{Micro-Doppler effect for articulated PT} & اثر میکرو-داپلر برای آدمک مفصلی & متوسط \\
+		6.4 & \lr{Thermal requirements for Far IR} & الزامات حرارتی (مادون قرمز دور) & کم \\
+		6.4.1 & \lr{General} & کلیات & کم \\
+		6.4.2 & \lr{Reference measurements} & اندازه‌گیری‌های مرجع حرارتی & کم \\
+		6.4.3 & \lr{Thermal characteristics} & مشخصات حرارتی & کم \\
+		6.5 & \lr{Calibration and verification} & کالیبراسیون و صحه‌سنجی & کم \\
+		\midrule
+		\textbf{7} & \textbf{\lr{Functional requirements for PT including target carrier system}} & \textbf{الزامات عملکردی آدمک و سیستم حرکت‌دهنده (\lr{Target Carrier})} & \textbf{بسیار بالا} \\
+		7.1 & \lr{General requirements} & الزامات عمومی & بالا \\
+		7.2 & \lr{Longitudinal positioning} & موقعیت‌یابی طولی (در راستای حرکت) & بسیار بالا \\
+		7.2.1 & \lr{Speed range for operation} & بازه سرعت عملکرد & بسیار بالا \\
+		7.2.2 & \lr{Accelerations} & شتاب‌گیری و کاهش سرعت & بسیار بالا \\
+		7.3 & \lr{Lateral positioning} & موقعیت‌یابی عرضی & بالا \\
+		7.3.1 & \lr{General} & کلیات & متوسط \\
+		7.3.2 & \lr{Yaw angle} & زاویه انحراف مسیر (\lr{Yaw}) & بالا \\
+		7.3.3 & \lr{Lateral position} & موقعیت عرضی & متوسط \\
+		7.4 & \lr{Vertical positioning} & موقعیت‌یابی عمودی & بالا \\
+		7.4.1 & \lr{General} & کلیات & متوسط \\
+		7.4.2 & \lr{Pitch angle} & زاویه گام یا خمیدگی (\lr{Pitch}) & بالا \\
+		7.4.3 & \lr{Vertical motions} & حرکات عمودی (نوسان بالا و پایین) & بالا \\
+		\midrule
+		\textbf{Annex A} & \textbf{\lr{Adult and child PT dimensions and postures}} & \textbf{پیوست \lr{A} (الزامی): ابعاد و حالات بدنی آدمک بزرگسال و کودک} & \textbf{بسیار بالا} \\
+		Annex B & \lr{Sensor-specific recognition properties} & پیوست \lr{B} (الزامی): ویژگی‌های تشخیص سنسورها & کم \\
+		Annex C & \lr{PT measurements and equipment} & پیوست \lr{C} (الزامی): تجهیزات و روش‌های اندازه‌گیری & کم \\
+		\textbf{Annex D} & \textbf{\lr{PT articulation properties}} & \textbf{پیوست \lr{D} (الزامی): ویژگی‌های مفصل‌بندی و حرکت پاها} & \textbf{بسیار بالا} \\
+	\end{longtable}
+	
+	\section{کدام بخش‌های استاندارد را باید با دقت بخوانید؟}
+	برای اینکه وقت خود را روی جزئیات غیرمرتبط (مانند تست‌های آزمایشگاهی رادار و دوربین حرارتی) تلف نکنید، مطالعه استاندارد را به سه لایه تقسیم کنید:
+	
+	\begin{enumerate}[label=\textbf{\arabic*.}]
+		\item \textbf{هسته اصلی طراحی مکانیکی (بند ۵، پیوست \lr{A} و پیوست \lr{D}):}
+		\begin{itemize}
+			\item \textbf{بندهای ۵.۱، ۵.۲ و پیوست \lr{A}:} جدول کامل ابعاد مرد صدک ۵۰ (قد، طول ران، طول ساق، عرض شانه، ارتفاع لگن و تلرانس‌های مجاز) در این بخش است. تمام مدل‌سازی سه‌بعدی (\lr{CAD}) شما باید مستقیم از اعداد پیوست \lr{A} استخراج شود.
+			\item \textbf{بند ۵.۶ و پیوست \lr{D}:} مهم‌ترین بخش برای طراحی مکانیزم راه‌رفتن است. نمودار تغییرات زاویه مفصل ران (\lr{Hip}) و مفصل زانو (\lr{Knee}) در یک سیکل کامل گام‌برداری (۰ تا ۱۰۰ درصد) و رابطه بین طول گام و سرعت پیشروی در پیوست \lr{D} آمده است.
+			\item \textbf{بند ۵.۴:} نکات مربوط به مدولار بودن، تعویض سریع قطعات و مونتاژ/دمونتاژ آسان را پوشش می‌دهد.
+		\end{itemize}
+		
+		\item \textbf{طراحی سیستم محرکه و کنترل (بند ۷):}
+		\begin{itemize}
+			\item \textbf{بند ۷.۲:} بازه سرعت‌های آزمون (معمولاً ۵ تا ۸ کیلومتر بر ساعت برای عابر پیاده) و حداکثر شتاب مجاز برای رسیدن به سرعت ثابت را مشخص می‌کند تا آدمک هنگام شروع حرکت یا توقف واژگون نشود یا نلرزد.
+			\item \textbf{بندهای ۷.۳ و ۷.۴:} محدودیت‌های لرزش عمودی، زاویه \lr{Pitch} (خم شدن به جلو/عقب هنگام شتاب‌گیری) و \lr{Yaw} (چرخش ناخواسته حول محور عمودی) را تعیین می‌کند. این اعداد معیار صلبیت پایه اتصال آدمک به \lr{Target Carrier} هستند.
+		\end{itemize}
+		
+		\item \textbf{بخش تکمیلی برای گزارش و تست بینایی ماشین (بند ۶.۲.۳ و ۶.۳.۴):}
+		\begin{itemize}
+			\item نیازی به خواندن جزئیات اندازه‌گیری رادار و حرارتی نیست، اما \textbf{بند ۶.۲.۳} (رنگ و پوشش استاندارد: معمولاً تی‌شرت مشکی و شلوار آبی) را بخوانید تا در رندرها یا ساخت ماکت برای تست بینایی ماشین، ظاهر استاندارد را رعایت کنید.
+			\item مطالعه کوتاه \textbf{بند ۶.۳.۴} (اثر میکرو-داپلر) به شما کمک می‌کند در مقدمه گزارش توضیح دهید که \textit{چرا} حرکت دقیق و هماهنگ پاها برای سنسورهای خودروهای خودران حیاتی است.
+		\end{itemize}
+	\end{enumerate}
+	
+	\section{انواع مکانیزم‌های پیشنهادی برای شبیه‌سازی راه‌رفتن}
+	انتخاب مکانیزم باید تعادلی بین \textbf{دقت پیروی از نمودار پیوست \lr{D}}، \textbf{سادگی و کم‌هزینه بودن} و \textbf{سبکی} ایجاد کند. چهار گزینه اصلی پیش روی شماست:
+	
+	\subsection{۱. مکانیزم‌های میله‌ای (چهارمیله‌ای / شش‌میله‌ای مانند مکانیزم \lr{Klann} یا \lr{Jansen})}
+	در این روش یک موتور چرخشی ساده (\lr{DC} با گیربکس و انکودر) داخل لگن قرار می‌گیرد و از طریق لنگ و میله‌های رابط، حرکت رفت‌وبرگشتی متناوب پاها را تولید می‌کند.
+	\begin{itemize}
+		\item \textbf{مزایا:} فقط یک موتور برای هر دو پا (با اختلاف فاز ۱۸۰ درجه)، بسیار ارزان، کنترل ساده (فقط کنترل سرعت موتور متناسب با سرعت کَریِر)، استحکام بالا و قابلیت تعمیر عالی.
+		\item \textbf{معایب:} تطابق دقیق با منحنی غیرخطی زانو در پیوست \lr{D} نیازمند سنتز دقیق طول لینک‌هاست؛ پس از ساخت، الگوی گام‌برداری ثابت است.
+		\item \textbf{پیشنهاد:} برای پروژه‌های دانشجویی و صنعتی کم‌هزینه، استفاده از \textbf{مکانیزم لنگ-لغزنده یا چهارمیله‌ای برای ران} به همراه یک \textbf{لینک موازی یا کش‌کمان مکانیکی برای خم شدن زانو} یکی از بهترین گزینه‌هاست.
+	\end{itemize}
+	
+	\subsection{۲. مکانیزم بادامک و پیرو (\lr{Cam and Follower})}
+	پروفیل بادامک دقیقاً بر اساس نمودار زاویه ران و زانو در پیوست \lr{D} ماشین‌کاری (یا پرینت سه‌بعدی) می‌شود.
+	\begin{itemize}
+		\item \textbf{مزایا:} می‌تواند منحنی دقیق پیوست \lr{D} را با خطای بسیار کم و تنها با یک موتور مرکزی بازتولید کند.
+		\item \textbf{معایب:} حساس به اصطکاک و سایش، نیاز به فنر برگشت یا بادامک شیاردار (\lr{Grooved Cam}) برای جلوگیری از جدا شدن پیرو در سرعت‌های بالا.
+	\end{itemize}
+	
+	\subsection{۳. محرک‌های مستقیم در مفاصل (سرووموتور یا استپرموتور)}
+	در هر مفصل (دو مفصل ران و دو مفصل زانو، مجموعاً ۴ موتور) یک سرووموتور صنعتی/رباتیک یا استپر درایو قرار می‌گیرد.
+	\begin{itemize}
+		\item \textbf{مزایا:} انعطاف‌پذیری ۱۰۰ درصدی؛ می‌توان جدول زاویه‌های پیوست \lr{D} را مستقیماً در میکروکنترلر برنامه‌نویسی کرد و حتی سرعت یا طول گام را نرم‌افزاری تغییر داد.
+		\item \textbf{معایب:} وزن بیشتر در مفاصل (افزایش اینرسی پاها)، هزینه بالاتر و پیچیدگی بیشتر در کنترل هم‌زمان چند محور.
+	\end{itemize}
+	
+	\subsection{۴. هماهنگ‌سازی مکانیکی با سیستم کَریِر (انتقال قدرت بدون موتور مجزا یا با انکودر)}
+	\begin{itemize}
+		\item \textbf{روش تمام‌مکانیکی:} گرفتن حرکت از چرخ‌های کَریِر از طریق تسمه تایم یا زنجیر و انتقال آن به میل‌لنگ لگن. این روش به صورت ذاتی تضمین می‌کند که حرکت پاها دقیقاً با سرعت پیشروی قفل باشد و اثر سُر خوردن رخ ندهد.
+		\item \textbf{روش الکترومکانیکی (پیشنهادی):} موتور کَریِر و موتور پاها جدا هستند، اما یک انکودر روی چرخ کَریِر سرعت واقعی را می‌خواند و میکروکنترلر (مانند \lr{STM32} یا \lr{Arduino}) با کنترلر \lr{PID} سرعت موتور پاها را با آن همگام (\lr{Electronic Gearing}) می‌کند.
+	\end{itemize}
+	
+	\section{کلیدواژه‌های تخصصی برای جستجوی بیشتر}
+	برای پیدا کردن مقالات علمی، طرح‌های صنعتی (مانند محصولات شرکت‌های \lr{4activeSystems} و \lr{AB Dynamics})، فایل‌های \lr{CAD} و کدهای شبیه‌سازی، عبارات زیر را در \lr{Google Scholar}، یوتیوب و \lr{GitHub} جستجو کنید:
+	
+	\begin{itemize}
+		\item \textbf{استاندارد و نمونه‌های صنعتی:}
+		\begin{itemize}
+			\item \lr{Euro NCAP Pedestrian Target (EPTa) ISO 19206-2}
+			\item \lr{4activePA articulated pedestrian target mechanism}
+			\item \lr{AB Dynamics Soft Pedestrian Target (SPT) carrier}
+			\item \lr{AEB Pedestrian test dummy gait articulation}
+		\end{itemize}
+		
+		\item \textbf{طراحی مکانیزم راه‌رفتن:}
+		\begin{itemize}
+			\item \lr{Four-bar linkage walking mechanism synthesis human gait}
+			\item \lr{Biped walking mechanism single actuator cam / linkage}
+			\item \lr{Anthropomorphic gait cycle hip knee angle curve}
+			\item \lr{Mechanical synchronization of arms and legs walking robot}
+		\end{itemize}
+		
+		\item \textbf{کنترل و سیستم حرکت‌دهنده (\lr{Target Carrier}):}
+		\begin{itemize}
+			\item \lr{Electronic gearing PID motor synchronization encoder}
+			\item \lr{S-curve velocity profile stepper / DC motor control}
+			\item \lr{Belt-driven linear target carrier system ADAS testing}
+		\end{itemize}
+		
+		\item \textbf{تست بینایی ماشین برای گزارش پروژه:}
+		\begin{itemize}
+			\item \lr{YOLOv8 Pose Estimation pedestrian gait angle extraction Python}
+			\item \lr{Synthetic pedestrian dummy detection confidence score YOLO}
+		\end{itemize}
+	\end{itemize}
+	
+	
+	
+	
+	\newpage
+	
+	\section{ترجمه کامل فهرست مطالب استاندارد \lr{ISO 19206-2:2018}}
+	در جدول زیر، فهرست مطالب استاندارد (با اصلاح خطاهای تایپی متن اسکن‌شده) به همراه ترجمه فارسی و سطح اهمیت هر بخش برای پروژه شما آورده شده است.
+	
+	\begin{longtable}{p{1.6cm} p{6.2cm} p{5.8cm} p{1.8cm}}
+		\toprule
+		\textbf{بند} & \textbf{عنوان انگلیسی} & \textbf{ترجمه فارسی} & \textbf{اولویت} \\
+		\midrule
+		\endfirsthead
+		\toprule
+		\textbf{بند} & \textbf{عنوان انگلیسی} & \textbf{ترجمه فارسی} & \textbf{اولویت} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		
+		-- & \lr{Foreword} & پیشگفتار & کم \\
+		-- & \lr{Introduction} & مقدمه & متوسط \\
+		1 & \lr{Scope} & دامنه کاربرد & متوسط \\
+		2 & \lr{Normative references} & مراجع الزامی & کم \\
+		3 & \lr{Terms and definitions} & اصطلاحات و تعاریف & متوسط \\
+		4 & \lr{Symbols and abbreviated terms} & نمادها و اختصارات & متوسط \\
+		\midrule
+		\textbf{5} & \textbf{\lr{Pedestrian target specifications}} & \textbf{مشخصات آدمک هدف عابر پیاده} & \textbf{بسیار بالا} \\
+		5.1 & \lr{Pedestrian size} & اندازه عابر پیاده (بزرگسال/کودک) & بسیار بالا \\
+		5.2 & \lr{Dimensions of the targets} & ابعاد دقیق آدمک‌ها & بسیار بالا \\
+		5.3 & \lr{Safety considerations} & ملاحظات ایمنی (برخوردپذیری) & متوسط \\
+		5.4 & \lr{Repairability} & قابلیت تعمیر و تعویض قطعات & بالا \\
+		5.5 & \lr{Environmental conditions} & شرایط محیطی آزمون & کم \\
+		5.6 & \lr{Postures and articulation} & حالات بدنی و حرکت مفاصل & بسیار بالا \\
+		5.6.1 & \lr{General} & کلیات & بالا \\
+		5.6.2 & \lr{Static posture} & حالت ایستاده (ایستا) & بالا \\
+		5.6.3 & \lr{Articulation posture} & حالت مفصلی (در حال راه‌رفتن) & بسیار بالا \\
+		\midrule
+		\textbf{6} & \textbf{\lr{Pedestrian target response to sensing technologies}} & \textbf{پاسخ آدمک به فناوری‌های سنجش} & \textbf{متوسط} \\
+		6.1 & \lr{General} & کلیات & کم \\
+		6.2 & \lr{Optical requirements} & الزامات نوری و بینایی ماشین & متوسط \\
+		6.2.1 & \lr{General} & کلیات & کم \\
+		6.2.2 & \lr{Reference measurements} & اندازه‌گیری‌های مرجع نوری & کم \\
+		6.2.3 & \lr{Colours and clothing} & رنگ‌ها و پوشش (لباس استاندارد) & متوسط \\
+		6.3 & \lr{Radar requirements} & الزامات راداری & کم \\
+		6.3.1 & \lr{General} & کلیات & کم \\
+		6.3.2 & \lr{Reference measurements} & اندازه‌گیری‌های مرجع راداری & کم \\
+		6.3.3 & \lr{Radar cross section (RCS) of PT} & اندازه‌گیری سطح مقطع راداری آدمک & کم \\
+		6.3.4 & \lr{Micro-Doppler effect for articulated PT} & اثر میکرو-داپلر برای آدمک مفصلی & متوسط \\
+		6.4 & \lr{Thermal requirements for Far IR} & الزامات حرارتی (مادون قرمز دور) & کم \\
+		6.4.1 & \lr{General} & کلیات & کم \\
+		6.4.2 & \lr{Reference measurements} & اندازه‌گیری‌های مرجع حرارتی & کم \\
+		6.4.3 & \lr{Thermal characteristics} & مشخصات حرارتی & کم \\
+		6.5 & \lr{Calibration and verification} & کالیبراسیون و صحه‌سنجی & کم \\
+		\midrule
+		\textbf{7} & \textbf{\lr{Functional requirements for PT including target carrier system}} & \textbf{الزامات عملکردی آدمک و سیستم حرکت‌دهنده (\lr{Target Carrier})} & \textbf{بسیار بالا} \\
+		7.1 & \lr{General requirements} & الزامات عمومی & بالا \\
+		7.2 & \lr{Longitudinal positioning} & موقعیت‌یابی طولی (در راستای حرکت) & بسیار بالا \\
+		7.2.1 & \lr{Speed range for operation} & بازه سرعت عملکرد & بسیار بالا \\
+		7.2.2 & \lr{Accelerations} & شتاب‌گیری و کاهش سرعت & بسیار بالا \\
+		7.3 & \lr{Lateral positioning} & موقعیت‌یابی عرضی & بالا \\
+		7.3.1 & \lr{General} & کلیات & متوسط \\
+		7.3.2 & \lr{Yaw angle} & زاویه انحراف مسیر (\lr{Yaw}) & بالا \\
+		7.3.3 & \lr{Lateral position} & موقعیت عرضی & متوسط \\
+		7.4 & \lr{Vertical positioning} & موقعیت‌یابی عمودی & بالا \\
+		7.4.1 & \lr{General} & کلیات & متوسط \\
+		7.4.2 & \lr{Pitch angle} & زاویه گام یا خمیدگی (\lr{Pitch}) & بالا \\
+		7.4.3 & \lr{Vertical motions} & حرکات عمودی (نوسان بالا و پایین) & بالا \\
+		\midrule
+		\textbf{Annex A} & \textbf{\lr{Adult and child PT dimensions and postures}} & \textbf{پیوست \lr{A} (الزامی): ابعاد و حالات بدنی آدمک بزرگسال و کودک} & \textbf{بسیار بالا} \\
+		Annex B & \lr{Sensor-specific recognition properties} & پیوست \lr{B} (الزامی): ویژگی‌های تشخیص سنسورها & کم \\
+		Annex C & \lr{PT measurements and equipment} & پیوست \lr{C} (الزامی): تجهیزات و روش‌های اندازه‌گیری & کم \\
+		\textbf{Annex D} & \textbf{\lr{PT articulation properties}} & \textbf{پیوست \lr{D} (الزامی): ویژگی‌های مفصل‌بندی و حرکت پاها} & \textbf{بسیار بالا} \\
+	\end{longtable}
+	
+	\section{کدام بخش‌های استاندارد را باید با دقت بخوانید؟}
+	برای اینکه وقت خود را روی جزئیات غیرمرتبط (مانند تست‌های آزمایشگاهی رادار و دوربین حرارتی) تلف نکنید، مطالعه استاندارد را به سه لایه تقسیم کنید:
+	
+	\begin{enumerate}[label=\textbf{\arabic*.}]
+		\item \textbf{هسته اصلی طراحی مکانیکی (بند ۵، پیوست \lr{A} و پیوست \lr{D}):}
+		\begin{itemize}
+			\item \textbf{بندهای ۵.۱، ۵.۲ و پیوست \lr{A}:} جدول کامل ابعاد مرد صدک ۵۰ (قد، طول ران، طول ساق، عرض شانه، ارتفاع لگن و تلرانس‌های مجاز) در این بخش است. تمام مدل‌سازی سه‌بعدی (\lr{CAD}) شما باید مستقیم از اعداد پیوست \lr{A} استخراج شود.
+			\item \textbf{بند ۵.۶ و پیوست \lr{D}:} مهم‌ترین بخش برای طراحی مکانیزم راه‌رفتن است. نمودار تغییرات زاویه مفصل ران (\lr{Hip}) و مفصل زانو (\lr{Knee}) در یک سیکل کامل گام‌برداری (۰ تا ۱۰۰ درصد) و رابطه بین طول گام و سرعت پیشروی در پیوست \lr{D} آمده است.
+			\item \textbf{بند ۵.۴:} نکات مربوط به مدولار بودن، تعویض سریع قطعات و مونتاژ/دمونتاژ آسان را پوشش می‌دهد.
+		\end{itemize}
+		
+		\item \textbf{طراحی سیستم محرکه و کنترل (بند ۷):}
+		\begin{itemize}
+			\item \textbf{بند ۷.۲:} بازه سرعت‌های آزمون (معمولاً ۵ تا ۸ کیلومتر بر ساعت برای عابر پیاده) و حداکثر شتاب مجاز برای رسیدن به سرعت ثابت را مشخص می‌کند تا آدمک هنگام شروع حرکت یا توقف واژگون نشود یا نلرزد.
+			\item \textbf{بندهای ۷.۳ و ۷.۴:} محدودیت‌های لرزش عمودی، زاویه \lr{Pitch} (خم شدن به جلو/عقب هنگام شتاب‌گیری) و \lr{Yaw} (چرخش ناخواسته حول محور عمودی) را تعیین می‌کند. این اعداد معیار صلبیت پایه اتصال آدمک به \lr{Target Carrier} هستند.
+		\end{itemize}
+		
+		\item \textbf{بخش تکمیلی برای گزارش و تست بینایی ماشین (بند ۶.۲.۳ و ۶.۳.۴):}
+		\begin{itemize}
+			\item نیازی به خواندن جزئیات اندازه‌گیری رادار و حرارتی نیست، اما \textbf{بند ۶.۲.۳} (رنگ و پوشش استاندارد: معمولاً تی‌شرت مشکی و شلوار آبی) را بخوانید تا در رندرها یا ساخت ماکت برای تست بینایی ماشین، ظاهر استاندارد را رعایت کنید.
+			\item مطالعه کوتاه \textbf{بند ۶.۳.۴} (اثر میکرو-داپلر) به شما کمک می‌کند در مقدمه گزارش توضیح دهید که \textit{چرا} حرکت دقیق و هماهنگ پاها برای سنسورهای خودروهای خودران حیاتی است.
+		\end{itemize}
+	\end{enumerate}
+	
+	\section{انواع مکانیزم‌های پیشنهادی برای شبیه‌سازی راه‌رفتن}
+	انتخاب مکانیزم باید تعادلی بین \textbf{دقت پیروی از نمودار پیوست \lr{D}}، \textbf{سادگی و کم‌هزینه بودن} و \textbf{سبکی} ایجاد کند. چهار گزینه اصلی پیش روی شماست:
+	
+	\subsection{۱. مکانیزم‌های میله‌ای (چهارمیله‌ای / شش‌میله‌ای مانند مکانیزم \lr{Klann} یا \lr{Jansen})}
+	در این روش یک موتور چرخشی ساده (\lr{DC} با گیربکس و انکودر) داخل لگن قرار می‌گیرد و از طریق لنگ و میله‌های رابط، حرکت رفت‌وبرگشتی متناوب پاها را تولید می‌کند.
+	\begin{itemize}
+		\item \textbf{مزایا:} فقط یک موتور برای هر دو پا (با اختلاف فاز ۱۸۰ درجه)، بسیار ارزان، کنترل ساده (فقط کنترل سرعت موتور متناسب با سرعت کَریِر)، استحکام بالا و قابلیت تعمیر عالی.
+		\item \textbf{معایب:} تطابق دقیق با منحنی غیرخطی زانو در پیوست \lr{D} نیازمند سنتز دقیق طول لینک‌هاست؛ پس از ساخت، الگوی گام‌برداری ثابت است.
+		\item \textbf{پیشنهاد:} برای پروژه‌های دانشجویی و صنعتی کم‌هزینه، استفاده از \textbf{مکانیزم لنگ-لغزنده یا چهارمیله‌ای برای ران} به همراه یک \textbf{لینک موازی یا کش‌کمان مکانیکی برای خم شدن زانو} یکی از بهترین گزینه‌هاست.
+	\end{itemize}
+	
+	\subsection{۲. مکانیزم بادامک و پیرو (\lr{Cam and Follower})}
+	پروفیل بادامک دقیقاً بر اساس نمودار زاویه ران و زانو در پیوست \lr{D} ماشین‌کاری (یا پرینت سه‌بعدی) می‌شود.
+	\begin{itemize}
+		\item \textbf{مزایا:} می‌تواند منحنی دقیق پیوست \lr{D} را با خطای بسیار کم و تنها با یک موتور مرکزی بازتولید کند.
+		\item \textbf{معایب:} حساس به اصطکاک و سایش، نیاز به فنر برگشت یا بادامک شیاردار (\lr{Grooved Cam}) برای جلوگیری از جدا شدن پیرو در سرعت‌های بالا.
+	\end{itemize}
+	
+	\subsection{۳. محرک‌های مستقیم در مفاصل (سرووموتور یا استپرموتور)}
+	در هر مفصل (دو مفصل ران و دو مفصل زانو، مجموعاً ۴ موتور) یک سرووموتور صنعتی/رباتیک یا استپر درایو قرار می‌گیرد.
+	\begin{itemize}
+		\item \textbf{مزایا:} انعطاف‌پذیری ۱۰۰ درصدی؛ می‌توان جدول زاویه‌های پیوست \lr{D} را مستقیماً در میکروکنترلر برنامه‌نویسی کرد و حتی سرعت یا طول گام را نرم‌افزاری تغییر داد.
+		\item \textbf{معایب:} وزن بیشتر در مفاصل (افزایش اینرسی پاها)، هزینه بالاتر و پیچیدگی بیشتر در کنترل هم‌زمان چند محور.
+	\end{itemize}
+	
+	\subsection{۴. هماهنگ‌سازی مکانیکی با سیستم کَریِر (انتقال قدرت بدون موتور مجزا یا با انکودر)}
+	\begin{itemize}
+		\item \textbf{روش تمام‌مکانیکی:} گرفتن حرکت از چرخ‌های کَریِر از طریق تسمه تایم یا زنجیر و انتقال آن به میل‌لنگ لگن. این روش به صورت ذاتی تضمین می‌کند که حرکت پاها دقیقاً با سرعت پیشروی قفل باشد و اثر سُر خوردن رخ ندهد.
+		\item \textbf{روش الکترومکانیکی (پیشنهادی):} موتور کَریِر و موتور پاها جدا هستند، اما یک انکودر روی چرخ کَریِر سرعت واقعی را می‌خواند و میکروکنترلر (مانند \lr{STM32} یا \lr{Arduino}) با کنترلر \lr{PID} سرعت موتور پاها را با آن همگام (\lr{Electronic Gearing}) می‌کند.
+	\end{itemize}
+	
+	\section{کلیدواژه‌های تخصصی برای جستجوی بیشتر}
+	برای پیدا کردن مقالات علمی، طرح‌های صنعتی (مانند محصولات شرکت‌های \lr{4activeSystems} و \lr{AB Dynamics})، فایل‌های \lr{CAD} و کدهای شبیه‌سازی، عبارات زیر را در \lr{Google Scholar}، یوتیوب و \lr{GitHub} جستجو کنید:
+	
+	\begin{itemize}
+		\item \textbf{استاندارد و نمونه‌های صنعتی:}
+		\begin{itemize}
+			\item \lr{Euro NCAP Pedestrian Target (EPTa) ISO 19206-2}
+			\item \lr{4activePA articulated pedestrian target mechanism}
+			\item \lr{AB Dynamics Soft Pedestrian Target (SPT) carrier}
+			\item \lr{AEB Pedestrian test dummy gait articulation}
+		\end{itemize}
+		
+		\item \textbf{طراحی مکانیزم راه‌رفتن:}
+		\begin{itemize}
+			\item \lr{Four-bar linkage walking mechanism synthesis human gait}
+			\item \lr{Biped walking mechanism single actuator cam / linkage}
+			\item \lr{Anthropomorphic gait cycle hip knee angle curve}
+			\item \lr{Mechanical synchronization of arms and legs walking robot}
+		\end{itemize}
+		
+		\item \textbf{کنترل و سیستم حرکت‌دهنده (\lr{Target Carrier}):}
+		\begin{itemize}
+			\item \lr{Electronic gearing PID motor synchronization encoder}
+			\item \lr{S-curve velocity profile stepper / DC motor control}
+			\item \lr{Belt-driven linear target carrier system ADAS testing}
+		\end{itemize}
+		
+		\item \textbf{تست بینایی ماشین برای گزارش پروژه:}
+		\begin{itemize}
+			\item \lr{YOLOv8 Pose Estimation pedestrian gait angle extraction Python}
+			\item \lr{Synthetic pedestrian dummy detection confidence score YOLO}
+		\end{itemize}
+	\end{itemize}
+	
+	\section{معماری الگوریتم‌های هدایت خودروهای خودران و پلتفرم‌های متن‌باز}
+	
+	تشخیص عابر پیاده و حالت راه‌رفتن او تنها گام نخست در سیستم‌های خودران است. بدون دانستن فاصله دقیق عابر و هندسه جاده، خودرو نمی‌تواند تشخیص دهد که آیا عابر در معرض خطر برخورد قرار دارد یا صرفاً در حاشیه امن (پیاده‌رو) در حال حرکت است. معماری هدایت خودروهای خودران معمولاً بر پایه یک چرخه چهارمرحله‌ای از \textbf{ادراک تا عمل (\lr{Perception to Action})} بنا شده است.
+	
+	\subsection{لایه‌های تصمیم‌گیری پس از شناسایی عابر پیاده}
+	\begin{enumerate}[label=\textbf{\arabic*.}]
+		\item \textbf{تخمین فاصله و موقعیت سه‌بعدی (\lr{Depth \& Localization}):}
+		دوربین‌های معمولی تنها تصویر دوبعدی ارائه می‌دهند. برای استخراج فاصله ($d$) و سرعت نسبی ($v_{\text{rel}}$)، خودرو از رادار، لیدار (\lr{LiDAR}) یا شبکه‌های تخمین عمق استریو استفاده می‌کند. هم‌زمان، الگوریتم‌های تشخیص خطوط جاده (\lr{Lane Detection}) و فضای قابل رانندگی (\lr{Drivable Area}) مشخص می‌کنند که عابر در پیاده‌رو است یا داخل مسیر حرکت خودرو.
+		
+		\item \textbf{پیش‌بینی مسیر (\lr{Prediction}):}
+		در این مرحله، اطلاعات مربوط به راه‌رفتن یا ایستادن عابر نقش تعیین‌کننده دارد. سیستم با توجه به جهت بدن و الگوی حرکت پاها، مسیر حرکت عابر در ۲ تا ۳ ثانیه آینده را تخمین زده و \textbf{زمان تا برخورد (\lr{TTC - Time to Collision})} را محاسبه می‌کند:
+		\begin{equation}
+			\text{TTC} = \frac{d}{v_{\text{rel}}}
+		\end{equation}
+		
+		\item \textbf{تصمیم‌گیری و مسیریابی (\lr{Planning}):}
+		در صورت تلاقی مسیر پیش‌بینی‌شده عابر با مسیر خودرو و کاهش \lr{TTC} از حد آستانه ایمن، سیستم تصمیم‌گیری وارد عمل می‌شود و بین ارسال هشدار به راننده، فعال‌سازی ترمز اضطراری خودکار (\lr{AEB}) یا اجرای مانور فرار (\lr{Evasive Steering}) گزینه بهینه را انتخاب می‌کند.
+		
+		\item \textbf{کنترل حرکت (\lr{Control}):}
+		دستورات سطح بالا (مانند کاهش سرعت با شتاب $-6\,\text{m/s}^2$ یا زاویه فرمان مشخص) به کنترلرهای سطح پایین نظیر \lr{PID} یا کنترل پیش‌بین مدل (\lr{MPC}) ارسال شده و روی عملگرهای ترمز، گاز و فرمان اعمال می‌شوند.
+	\end{enumerate}
+	
+	\subsection{فلسفه استقلال از برند خودرو و سازوکار دید ۳۶۰ درجه تسلا}
+	\begin{itemize}
+		\item \textbf{اصلاح یک تصور رایج درباره تسلا:} نمای سه‌بعدی ۳۶۰ درجه‌ای که روی نمایشگر خودروهای تسلا دیده می‌شود، ارتباطی به تصاویر ماهواره‌ای ندارد؛ زیرا ماهواره‌ها دقت لحظه‌ای و تأخیر پایین لازم برای رانندگی را ندارند. این نما به‌صورت کاملاً محلی در کامپیوتر خودرو و از طریق ترکیب تصاویر ۸ دوربین اطراف بدنه توسط شبکه‌های عصبی عمیق (مانند \lr{BEV - Bird's Eye View} و \lr{Occupancy Networks}) بازسازی می‌شود.
+		\item \textbf{عدم تمرکز بر یک خودروی خاص (\lr{Sensor-Agnostic}):} فلسفه استاندارد \lr{ISO 19206-2} این است که آدمک هدف مستقل از برند و نوع سنسور خودرو طراحی شود. چه خودرویی صرفاً از دوربین استفاده کند و چه از ترکیب دوربین، رادار و لیدار بهره ببرد، ابعاد، پوشش و سینماتیک استاندارد باید باعث شناسایی آن به‌عنوان یک انسان واقعی شود.
+	\end{itemize}
+	
+	\subsection{پروژه‌ها و شبیه‌سازهای متن‌باز (\lr{Open Source})}
+	در جدول~\ref{tab:opensource_av} مهم‌ترین پلتفرم‌های متن‌باز در حوزه خودروهای خودران و شبیه‌سازی آزمون‌های \lr{ADAS} معرفی شده‌اند.
+	
+	\begin{table}[h!]
+		\centering
+		\caption{پلتفرم‌ها و شبیه‌سازهای متن‌باز مرتبط با خودروهای خودران}
+		\label{tab:opensource_av}
+		\renewcommand{\arraystretch}{1.35}
+		\begin{tabular}{p{3.0cm} p{3.8cm} p{7.2cm}}
+			\toprule
+			\textbf{نام پروژه} & \textbf{نوع سیستم} & \textbf{کاربرد و ویژگی‌های کلیدی} \\
+			\midrule
+			\lr{Autoware} & پلتفرم کامل خودران (\lr{ROS 2}) & محبوب‌ترین سیستم متن‌باز دانشگاهی و صنعتی؛ دارای تمام لایه‌های ادراک، مسیریابی و کنترل به‌صورت ماژولار. \\
+			\lr{Baidu Apollo} & پلتفرم کامل خودران & بسیار جامع و پیشرفته؛ مجهز به ماژول‌های آماده برای تشخیص عابر، پیش‌بینی مسیر و تصمیم‌گیری. \\
+			\lr{Openpilot} & سیستم \lr{ADAS} واقعی & سبک‌تر و متمرکز بر دوربین؛ کدهای کنترل فرمان و سرعت آن (سطح ۲ خودران) به‌صورت باز در دسترس است. \\
+			\lr{CARLA} & محیط شبیه‌سازی سه‌بعدی & مناسب‌ترین گزینه برای پیاده‌سازی سناریوهای عبور عابر پیاده (مشابه \lr{Euro NCAP}) و دریافت خروجی دوربین، رادار و لیدار. \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	
+	
+	
+	\newpage
+	
+	\section{ساختار پیاده‌سازی و شبیه‌سازی نرم‌افزاری پروژه}
+	
+	به‌منظور اعتبارسنجی طراحی مکانیکی آدمک عابر پیاده و بررسی عملکرد آن در برابر الگوریتم‌های بینایی ماشین و ترمز اضطراری خودکار (\lr{AEB})، یک معماری شبیه‌سازی \textbf{دومرحله‌ای (آفلاین)} طراحی شده است. در این رویکرد، فرآیند رندرینگ گرافیکی و تولید داده‌های تصویری از فرآیند پردازش هوش مصنوعی تفکیک می‌شود. این ساختار علاوه بر حذف نیاز به سخت‌افزارهای گرافیکی سنگین، امکان اجرای سناریوهای کاملاً تکرارپذیر و منطبق با استاندارد \lr{ISO 19206-2} را فراهم می‌کند.
+	
+	\subsection{معماری کلی پایپ‌لاین شبیه‌سازی}
+	روند اجرای شبیه‌سازی شامل دو محیط نرم‌افزاری مستقل اما متصل به هم است:
+	\begin{enumerate}
+		\item \textbf{محیط تولید صحنه و انیمیشن پارامتریک (\lr{Blender + Python bpy}):} تبدیل مدل سه‌بعدی \lr{CAD} به ویدیوی واقعی از دید دوربین خودرو با تغییر طبیعی پرسپکتیو و زاویه ناظر.
+		\item \textbf{محیط پردازش بینایی ماشین و تصمیم‌گیری (\lr{Google Colab + Python}):} اجرای شبکه‌های عصبی عمیق برای تشخیص عابر، استخراج زوایای مفاصل، تخمین فاصله و شبیه‌سازی منطق ترمز اضطراری.
+	\end{enumerate}
+	
+	شکل~\ref{fig:pipeline_arch} دیاگرام بلوکی جریان داده در این سیستم را نشان می‌دهد.
+	
+\begin{figure}[h!]
+	\centering
+	\begin{tikzpicture}[
+		node distance=0.9cm and 0.8cm,
+		box/.style={rectangle, draw=blue!60!black, fill=blue!5, thick, text width=3.9cm, minimum height=1.2cm, align=center, rounded corners=3pt, font=\small},
+		stage/.style={rectangle, draw=teal!60!black, fill=teal!5, thick, text width=3.9cm, minimum height=1.2cm, align=center, rounded corners=3pt, font=\small},
+		outbox/.style={rectangle, draw=orange!70!black, fill=orange!10, thick, text width=3.9cm, minimum height=1.2cm, align=center, rounded corners=3pt, font=\small},
+		arrow/.style={-{Stealth[scale=1.1]}, thick, draw=black!75}
+		]
+		
+		% ردیف اول: مرحله تولید صحنه (لوکال)
+		\node[box] (cad) {\rl{مدل سه‌بعدی \lr{CAD}}\\ \rl{(قطعات مجزای آدمک)}};
+		\node[box, left=of cad] (blender) {\rl{محیط \lr{Blender} و اسکریپت \lr{bpy}}\\ \rl{اعمال پروفیل پیوست \lr{D} و حرکت دوربین}};
+		\node[box, left=of blender] (video) {\rl{تولید ویدیوی سناریو}\\ \rl{(\lr{MP4 - 30 FPS})}};
+		
+		% ردیف دوم: مرحله پردازش در کولب
+		\node[stage, below=1.2cm of video] (yolo) {\rl{پردازش در \lr{Google Colab}}\\ \rl{اجرای \lr{YOLOv8-Pose}}};
+		\node[stage, right=of yolo] (depth) {\rl{تخمین فاصله ($d$) و}\\ \rl{محاسبه زمان تا برخورد (\lr{TTC})}};
+		\node[outbox, right=of depth] (aeb) {\rl{منطق تصمیم‌گیری \lr{AEB}}\\ \rl{و تولید نمودارهای اعتبارسنجی}};
+		
+		% اتصالات
+		\draw[arrow] (cad) -- (blender);
+		\draw[arrow] (blender) -- (video);
+		\draw[arrow] (video) -- node[right, font=\footnotesize, xshift=2pt] {\rl{آپلود}} (yolo);
+		\draw[arrow] (yolo) -- (depth);
+		\draw[arrow] (depth) -- (aeb);
+		
+	\end{tikzpicture}
+	\caption{معماری دومرحله‌ای پیاده‌سازی و اعتبارسنجی نرم‌افزاری آدمک عابر پیاده}
+	\label{fig:pipeline_arch}
+\end{figure}
+	
+	\subsection{مرحله اول: شبیه‌سازی سینماتیک و تولید ویدیو در \lr{Blender}}
+	در این مرحله، قطعات آدمک (تنه، ران‌ها، ساق‌ها و دست‌ها) با فرمت \lr{OBJ/FBX} وارد نرم‌افزار \lr{Blender} شده و محور چرخش (\lr{Pivot}) هر قطعه دقیقاً بر مفصل آن منطبق می‌شود. برای ایجاد حرکت دقیق و بدون خطای انسانی، به‌جای انیمیشن‌سازی دستی از رابط برنامه‌نویسی پایتون داخلی بلندر (\lr{bpy}) استفاده می‌شود:
+	\begin{itemize}
+		\item \textbf{قفل کردن فاز حرکت پاها با سرعت پیشروی:} در هر فریم زمانی $t$، موقعیت خطی آدمک ($x = v \cdot t$) و فاز سیکل گام‌برداری ($\phi = 2\pi x / L_{\text{stride}}$) به‌صورت هم‌زمان محاسبه شده و زوایای مفاصل ران و زانو مطابق داده‌های پیوست \lr{D} استاندارد اعمال می‌شوند.
+		\item \textbf{شبیه‌سازی حرکت خودرو:} یک دوربین مجازی در ارتفاع استاندارد شیشه جلوی خودرو ($1.3$ متر) قرار گرفته و با سرعت ثابت (مانند $30$ یا $40$ کیلومتر بر ساعت) به سمت مسیر عبور آدمک حرکت می‌کند تا تغییر پرسپکتیو و زاویه دید به‌صورت فیزیکی شبیه‌سازی شود.
+		\item \textbf{رندرینگ سریع:} با استفاده از موتور رندر \lr{Eevee} و اعمال بافت لباس استاندارد (تی‌شرت مشکی و شلوار آبی)، خروجی ویدیویی سناریوهای مختلف تولید می‌گردد.
+	\end{itemize}
+	
+	\subsection{مرحله دوم: بینایی ماشین، تخمین فاصله و منطق \lr{AEB} در \lr{Google Colab}}
+	ویدیوی تولیدشده در محیط ابری \lr{Google Colab} (مجهز به پردازنده گرافیکی) توسط یک پایپ‌لاین پایتون پردازش می‌شود:
+	\begin{enumerate}
+		\item \textbf{تشخیص عابر و استخراج اسکلت:} مدل \lr{YOLOv8-Pose} روی هر فریم اجرا شده و علاوه بر نمره اطمینان تشخیص انسان (\lr{Confidence Score})، مختصات نقاط کلیدی مفاصل را برای مقایسه با پروفیل استاندارد استخراج می‌کند.
+		\item \textbf{تخمین فاصله لحظه‌ای ($d$):} با معلوم بودن قد واقعی آدمک ($H = 1.8\,\text{m}$) و فاصله کانونی دوربین مجازی ($f$)، فاصله لحظه‌ای عابر از خودرو بر اساس ارتفاع کادر تشخیص در تصویر ($h_{\text{pixel}}$) از مدل دوربین سوراخ‌سوزنی محاسبه می‌شود:
+		\begin{equation}
+			d(t) = \frac{f \cdot H}{h_{\text{pixel}}(t)}
+		\end{equation}
+		\item \textbf{محاسبه \lr{TTC} و فعال‌سازی ترمز:} با مشتق‌گیری عددی از فاصله، سرعت نسبی ($v_{\text{rel}}$) و زمان تا برخورد ($\text{TTC} = d / v_{\text{rel}}$) در هر فریم محاسبه می‌شود. به‌محض عبور $\text{TTC}$ از حد آستانه بحرانی (به‌طور معمول $1.5$ ثانیه)، فرمان ترمز اضطراری صادر می‌گردد.
+	\end{enumerate}
+	
+	شکل~\ref{fig:ttc_plot} نمونه نمودار خروجی از ارزیابی یک سناریوی عبور عابر پیاده را نشان می‌دهد که در آن روند کاهش فاصله و لحظه فعال‌سازی سیستم \lr{AEB} مشخص شده است.
+	
+	\begin{figure}[h!]
+		\centering
+		\begin{tikzpicture}
+			\begin{axis}[
+				width=0.85\textwidth,
+				height=6.2cm,
+				xlabel={زمان سناریو ($t$) [ثانیه]},
+				ylabel={فاصله از عابر ($d$) [متر]},
+				xmin=0, xmax=3.5,
+				ymin=0, ymax=35,
+				grid=both,
+				grid style={dashed, gray!30},
+				legend pos=north east,
+				legend style={font=\footnotesize},
+				tick label style={font=\footnotesize},
+				label style={font=\small}
+				]
+				
+				% منحنی فاصله در حالت بدون ترمز (سرعت ثابت 10 متر بر ثانیه)
+				\addplot[color=blue!70!black, thick, smooth] coordinates {
+					(0, 30) (0.5, 25) (1.0, 20) (1.5, 15) (2.0, 10) (2.5, 5) (3.0, 0)
+				};
+				\addlegendentry{مسیر بدون ترمز ($v = 36\,\text{km/h}$)}
+				
+				% منحنی فاصله با فعال شدن ترمز اضطراری در لحظه t=1.5s (TTC=1.5s)
+				\addplot[color=red!80!black, very thick, dashed, smooth] coordinates {
+					(0, 30) (0.5, 25) (1.0, 20) (1.5, 15) (2.0, 10.9) (2.5, 8.3) (3.0, 7.2) (3.5, 7.2)
+				};
+				\addlegendentry{مسیر با فعال‌سازی \lr{AEB} (شتاب $-6\,\text{m/s}^2$)}
+				
+				% خط عمودی نشان‌دهنده لحظه فعال شدن AEB
+				\draw[teal!70!black, dotted, very thick] (axis cs:1.5,0) -- (axis cs:1.5,35);
+				\node[fill=white, draw=teal!70!black, rounded corners=2pt, font=\scriptsize, anchor=south west] at (axis cs:1.55, 24) {لحظه فعال‌سازی \lr{AEB} ($\text{TTC} = 1.5\,\text{s}$)};
+				
+			\end{axis}
+		\end{tikzpicture}
+		\caption{نمودار نمونه تغییرات فاصله خودرو تا آدمک عابر پیاده و عملکرد سیستم ترمز اضطراری}
+		\label{fig:ttc_plot}
+	\end{figure}
+	
+\end{document}
