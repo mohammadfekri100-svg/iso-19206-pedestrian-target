@@ -22,3 +22,6 @@ __pycache__/
 # Large video outputs (optional)
 *.mp4
 *.mov
+
+media/frames/
+media/poc_frames/
