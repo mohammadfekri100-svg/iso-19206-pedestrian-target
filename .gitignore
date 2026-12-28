@@ -25,3 +25,5 @@ __pycache__/
 
 media/frames/
 media/poc_frames/
+
+media/runs/*/frames/
