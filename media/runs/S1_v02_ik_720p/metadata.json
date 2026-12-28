@@ -1,0 +1,12 @@
+{
+  "run_id": "S1_v02_ik_720p",
+  "date": "2026-12-28",
+  "scenario": "S1",
+  "blender_version": "5.3.1",
+  "script": "blender/pt_aeb_poc.py",
+  "git_commit": "cba2c59",
+  "local_video": "media/runs/S1_v02_ik_720p/S1_v02_ik_720p.mp4",
+  "ground_truth": "media/runs/S1_v02_ik_720p/ground_truth.csv",
+  "colab_status": "Pending",
+  "notes": "1280x720, 16 samples, 2-link IK gait, Eevee"
+}
