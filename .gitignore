@@ -27,3 +27,5 @@ media/frames/
 media/poc_frames/
 
 media/runs/*/frames/
+
+docs/*.bak
