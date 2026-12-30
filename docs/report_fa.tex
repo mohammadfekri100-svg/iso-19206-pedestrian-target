@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper,oneside]{report}
+
+\usepackage[top=2.4cm,bottom=2.4cm,left=2.2cm,right=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,array,multirow,longtable}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+% xepersian MUST be loaded last
+\usepackage{xepersian}
+\settextfont[Scale=1.08]{Amiri}
+\setdigitfont[Scale=1.08]{Amiri}
+\defpersianfont\headfont[Scale=1.0,AutoFakeBold=2.2]{A Iranian Sans}
+\setlatintextfont[Scale=0.96]{Times New Roman}
+\setlatinmonofont[Scale=0.88]{Courier New}
+
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{tealeng}{HTML}{006D77}
+\definecolor{softbg}{HTML}{F4F7FB}
+\definecolor{bordercol}{HTML}{C5D4E6}
+
+\onehalfspacing
+\setlength{\parindent}{0.6cm}
+\setlength{\parskip}{0.25em}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=navy},
+  margin=0.6cm
+}
+
+\titleformat{\chapter}[display]
+  {\normalfont\headfont\bfseries\color{navy}}
+  {\Large فصل \thechapter}{8pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{-12pt}{18pt}
+
+\titleformat{\section}
+  {\normalfont\headfont\large\bfseries\color{navy}}
+  {\thesection}{0.7em}{}
+\titleformat{\subsection}
+  {\normalfont\headfont\normalsize\bfseries\color{tealeng}}
+  {\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\footnotesize\color{navy} طراحی و اعتبارسنجی آدمک استاندارد عابر پیاده \lr{(BS ISO 19206-2:2018)}}
+\fancyhead[L]{\footnotesize\color{gray} \leftmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+\newsavebox{\engboxsave}
+\newenvironment{engbox}[1]{%
+  \par\medskip\noindent
+  \begin{lrbox}{\engboxsave}%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}%
+  \vspace{3pt}\noindent{\headfont\bfseries\color{navy} #1}\par\smallskip
+}{%
+  \vspace{2pt}\end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{navy}{softbg}{\usebox{\engboxsave}}\par\medskip
+}
+
+\begin{document}
+
+% ==================== صفحه جلد ====================
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\headfont\large\color{navy} گزارش جامع طراحی مهندسی و اعتبارسنجی سامانه آزمون خودروهای خودران و \lr{ADAS}}\par
+\vspace{0.8cm}
+\rule{\textwidth}{1.4pt}\par
+\vspace{0.6cm}
+{\headfont\LARGE\bfseries\color{navy} طراحی، مدل‌سازی پارامتریک \lr{CAD}، بهینه‌سازی چندهدفه سادگی‌محور و اعتبارسنجی حلقه بسته آدمک عابر پیاده مفصل‌دار همراه با ارابه کم‌ارتفاع}\par
+\vspace{0.4cm}
+{\large\color{tealeng} منطبق بر استاندارد بین‌المللی \lr{BS ISO 19206-2:2018} و پروتکل‌های \lr{Euro NCAP AEB VRU}}\par
+\vspace{0.6cm}
+\rule{\textwidth}{1.4pt}\par
+
+\vspace{1.5cm}
+\begin{engbox}{خلاصه دستاوردهای کمی پروژه}
+\begin{itemize}
+  \item \textbf{پایگاه داده طراحی و بهینه‌سازی:} \lr{3024} ارزیابی الگوریتم ژنتیک چندهدفه \lr{NSGA-II} در دو دور طراحی (\lr{40 km/h} و \lr{60 km/h}) روی چهار معماری مکانیزم (\lr{mechA\_hip}، \lr{mechA}، \lr{mechB} و \lr{mechC}) همراه با تحلیل عدم قطعیت مونت‌کارلو \lr{(N=1000)}.
+  \item \textbf{مدل‌سازی مهندسی \lr{CAD} واقعی:} تولید مدل‌های سالید و پوسته توخالی با \lr{build123d} در قالب \lr{STEP/STL}، استخراج دقیق جرم و مرکز ثقل، لیست قطعات \lr{(BOM)} و ۴ نقشه مهندسی کامل با خط‌اندازه.
+  \item \textbf{اعتبارسنجی حلقه بسته بینایی ماشین و \lr{AEB}:} شبیه‌سازی فوتورئالیستیک با \lr{Blender 5.3.1} در ۶ سناریوی استاندارد (\lr{S1} تا \lr{S6}) و اجرای ۲۶ آزمایش کامل با \lr{YOLOv8m-pose (imgsz=1280)} به‌علاوه بنچمارک ۴ مقیاس شبکه عصبی \lr{(n/s/m/l)}.
+\end{itemize}
+\end{engbox}
+
+\vfill
+{\large\bfseries تدوین و طراحی مهندسی:}\par
+\vspace{0.25cm}
+{\Large\headfont\bfseries محمدرضا فکری}\par
+\vspace{0.4cm}
+{\normalsize\color{gray} کد منبع، پایگاه داده آزمایش‌ها و نقشه‌های \lr{CAD}: \lr{github.com/mohammadfekri100-svg/iso-19206-pedestrian-target}}\par
+\vspace{0.6cm}
+{\normalsize نسخه گزارش: دور دوم رسمی \lr{(ISO 19206-2:2018 Compliant)} --- دی‌ماه ۱۴۰۵ / دسامبر ۲۰۲۶}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+% ==================== چکیده فارسی ====================
+\chapter*{چکیده}
+\addcontentsline{toc}{chapter}{چکیده}
+ارزیابی ایمنی سامانه‌های ترمز اضطراری خودکار برای کاربران آسیب‌پذیر جاده \lr{(AEB VRU)} مستلزم استفاده از آدمک‌های هدف عابر پیاده \lr{(Pedestrian Target, PT)} است که از یک سو برای حسگرهای بینایی ماشین، رادار و لیدار کاملاً شبیه انسان واقعی به نظر برسند و از سوی دیگر در برخوردهای مکرر تا سرعت نسبی ۶۰ کیلومتر بر ساعت \lr{(60 km/h)} هیچ آسیبی فراتر از خط‌وخش سطحی به خودروی آزمون وارد نکنند. در این گزارش، فرآیند کامل طراحی مهندسی، مدل‌سازی سه‌بعدی پارامتریک \lr{(build123d)}، بهینه‌سازی چندهدفه سادگی‌محور \lr{(NSGA-II)} و اعتبارسنجی حلقه بسته بینایی ماشین برای یک آدمک بزرگسال مفصل‌دار همراه با ارابه کم‌ارتفاع قابل عبور خودرو \lr{(Over-runnable Low-Profile Carrier)} مطابق استاندارد رسمی \lr{BS ISO 19206-2:2018} ارائه می‌شود.
+
+چهار معماری مکانیزم حرکت پا شامل مکانیزم لینک تک‌مفصلی فقط ران مطابق ترجیح صریح بند \lr{D.1} استاندارد \lr{(mechA\_hip)}، مکانیزم لینک دومرحله‌ای ران و زانو \lr{(mechA)}، انتقال قدرت تسمه‌ای/کابلی با موتور داخل ارابه \lr{(mechB)} و سرووموتور مستقیم داخل مفاصل \lr{(mechC)} تحت سه هدف متعارض ایمنی برخورد ($J_1$، وزن ۰/۳۰)، سادگی مونتاژ و تعمیرپذیری میدانی ($J_2$، وزن ۰/۵۰) و هزینه چرخه عمر ($J_3$، وزن ۰/۲۰) بهینه‌سازی شدند. نتایج ۳۰۲۴ ارزیابی بهینه‌سازی و تحلیل عدم قطعیت مونت‌کارلو \lr{($N=1000$)} نشان داد که انتقال محرک به داخل ارابه در ۹۹/۹ درصد حالات بر نصب سروو در مفاصل برتری دارد؛ زیرا جرم سخت بالای ارتفاع سپر \lr{($z>0.55\,\mathrm{m}$)} از ۴/۰۵ کیلوگرم در \lr{mechC} به ۰/۴۳ تا ۰/۶۴ کیلوگرم در \lr{mechA\_hip/mechB/mechA} کاهش می‌یابد و انرژی برخورد با شیشه جلو را در ۶۰ کیلومتر بر ساعت از ۳۹۵/۸ ژول به زیر ۶۷ ژول می‌آورد.
+
+اعتبارسنجی حلقه بسته روی ۲۶ ویدیوی شبیه‌سازی‌شده در \lr{Blender 5.3.1} با شبکه \lr{YOLOv8m-pose (imgsz=1280)} در ۶ سناریوی استاندارد (\lr{S1} تا \lr{S6}) سه نتیجه کلیدی را اثبات کرد: اولاً، مقایسه \lr{S1} با سناریوی کنترل پاهای ثابت \lr{(S6)} نشان داد حذف حرکت پاها نرخ تشخیص را از ۷۴/۴ درصد به ۱۳/۳ تا ۲۰/۰ درصد سقوط می‌دهد. ثانیاً، در نسخه رسمی دور دوم \lr{(v02)} با اعمال انحنای ۵ درجه تنه، پیراهن آستین‌بلند مشکی، کلاهک مو و اصلاح کنتراست کفش، خطای تخمین فاصله تک‌دوربینی در شب \lr{(S5)} بین ۵۸ تا ۷۰ درصد کاهش یافت (از ۲/۱ متر به ۰/۶۲ تا ۰/۹۰ متر) و در تمامی سناریوها ترمز \lr{AEB} با حاشیه ایمنی بالای ۵/۶ متر خودرو را متوقف کرد. ثالثاً، مکانیزم \lr{mechA\_hip} با نصف تعداد قطعات (۳۰ قطعه)، زمان مونتاژ ۲۲۵/۵ ثانیه و نرخ تشخیص ۶۷/۸ درصد (فاصله توقف ۸/۳۳ متر)، ساده‌ترین و اقتصادی‌ترین گزینه منطبق بر بند \lr{D.1} و مکانیزم \lr{mechB} (۵۶ قطعه، ۰/۶۲ کیلوگرم جرم سخت) بهترین گزینه برای کاربردهای نیازمند خم‌شدن کامل زانو شناسایی شدند.
+
+\medskip\noindent\textbf{واژگان کلیدی:} آدمک عابر پیاده، \lr{BS ISO 19206-2:2018}، ترمز اضطراری خودکار \lr{(AEB)}، بهینه‌سازی چندهدفه \lr{NSGA-II}، طراحی برای مونتاژ \lr{(DFA)}، مدل‌سازی \lr{build123d}، بینایی ماشین \lr{YOLOv8-pose}.
+
+% ==================== چکیده انگلیسی ====================
+\begin{latin}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Active safety evaluation of Autonomous Emergency Braking for Vulnerable Road Users (AEB VRU) requires articulated Pedestrian Targets (PT) that reproduce human anthropometric, visual, and kinematic signatures while ensuring negligible vehicle damage during impacts up to 60~km/h. This report presents the end-to-end engineering design, parametric \texttt{build123d} CAD modeling, simplicity-first multi-objective NSGA-II optimization, and closed-loop computer-vision validation of an adult articulated PT mounted on a low-profile over-runnable carrier in compliance with BS~ISO~19206-2:2018.
+
+Four actuation architectures---hip-only linkage per Clause~D.1 preference (\texttt{mechA\_hip}), two-stage hip--knee linkage (\texttt{mechA}), carrier-driven belt/cable pulleys (\texttt{mechB}), and direct joint servos (\texttt{mechC})---were optimized across 3,024 evaluations prioritizing assembly simplicity \lr{($w_{J2}=0.50$)}, impact safety \lr{($w_{J1}=0.30$)}, and lifecycle cost \lr{($w_{J3}=0.20$)}. Moving actuation into the carrier cuts rigid hazard mass above bumper height ($z>0.55$~m) from 4.05~kg (\texttt{mechC}) to 0.43--0.64~kg, eliminating windshield fracture risk at 60~km/h and winning 99.9\% of 1,000 Monte Carlo robustness trials. Closed-loop \texttt{YOLOv8m-pose} (\texttt{imgsz=1280}) validation across 26 Blender~5.3.1 runs confirms that static legs (\texttt{S6}) collapse detection from 74\% to 13--20\%, whereas Iteration~2 ISO visual/posture upgrades cut nighttime monocular depth MAE by 58--70\% (down to 0.62--0.90~m) with collision-free AEB clearances exceeding 5.6~m across all mechanisms.
+\end{latin}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\clearpage
+\pagenumbering{arabic}
+
+\input{fa_chapters/ch01_intro_standard}
+\input{fa_chapters/ch02_concept_kinematics}
+\input{fa_chapters/ch03_cad_mechanical}
+\input{fa_chapters/ch04_optimization_dynamics}
+\input{fa_chapters/ch05_cv_validation}
+\input{fa_chapters/ch06_conclusion_roadmap}
+
+\end{document}
