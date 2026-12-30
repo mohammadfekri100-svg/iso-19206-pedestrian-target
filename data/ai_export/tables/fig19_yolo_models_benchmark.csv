@@ -1,0 +1,9 @@
+model,imgsz,fps,det_rate_pct,mean_conf,depth_mae_m
+yolov8n-pose,640,55.3,60.0,0.644,0.564
+yolov8n-pose,1280,53.0,90.0,0.675,0.804
+yolov8s-pose,640,75.4,51.11,0.68,0.545
+yolov8s-pose,1280,43.8,71.11,0.744,0.866
+yolov8m-pose,640,57.2,52.22,0.72,0.538
+yolov8m-pose,1280,19.6,73.33,0.781,1.104
+yolov8l-pose,640,33.3,55.56,0.748,0.702
+yolov8l-pose,1280,11.2,77.78,0.769,0.805
