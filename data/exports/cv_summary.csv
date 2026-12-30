@@ -1,0 +1,1 @@
+val_id,run_id,iteration,mechanism,scenario,model,imgsz,detection_rate_pct,mean_confidence,depth_mae_m,depth_rmse_m,pose_knee_rmse_deg,aeb_trigger_time_s,final_clearance_m,carrier_bbox_leakage_px,recorded_at
