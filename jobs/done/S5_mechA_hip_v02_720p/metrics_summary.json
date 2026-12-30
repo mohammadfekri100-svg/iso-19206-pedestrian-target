@@ -1,0 +1,14 @@
+{
+  "run_id": "S5_mechA_hip_v02_720p",
+  "mechanism": "mechA_hip",
+  "worker": "colab_worker",
+  "imgsz": 1280,
+  "detection_rate_pct": 53.33,
+  "mean_confidence": 0.645,
+  "depth_mae_m": 0.615,
+  "depth_rmse_m": 1.695,
+  "pose_knee_rmse_deg": 4.67,
+  "aeb_trigger_time_s": 1.367,
+  "final_clearance_m": 8.0,
+  "carrier_bbox_leakage_px": -12.21
+}
