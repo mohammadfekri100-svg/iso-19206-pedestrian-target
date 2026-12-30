@@ -1,0 +1,5 @@
+mechanism,J1_impact_60kmh,J2_dfa_sec,J3_cost_eur,weighted_score,part_count,joint_type,foam_t_mm,foam_rho_kg_m3,cad_hollow_total_kg,cad_dummy_kg,cad_hard_above_055m_kg,knee_vel_rmse_ms,ankle_vel_rmse_ms,feasible,constraint_violation
+mechA_hip,0.4842,225.5,1152.2,0.071,30,magnetic_velcro,46.1,28.78,24.437,6.364,0.435,0.753,0.655,0,0.053
+mechA,0.5243,456.5,1463.5,0.2603,62,magnetic_velcro,68.3,28.13,23.239,6.715,0.641,0.067,0.288,1,0.0
+mechB,0.5894,429.0,1589.7,0.2854,56,magnetic_velcro,59.6,31.61,25.655,7.06,0.621,0.033,0.115,0,0.012
+mechC,1.2818,525.0,1897.0,0.557,42,shear_pin,70.0,28.03,29.407,11.054,4.046,0.013,0.04,1,0.0

@@ -1,0 +1,21 @@
+\section{دور دوم طراحی: انطباق کامل با BS ISO 19206-2:2018 (سرعت ۶۰ کیلومتر بر ساعت و مکانیزم فقط ران)}
+پس از استخراج مستقیم مقادیر الزامی از استاندارد رسمی \lr{BS ISO 19206-2:2018}، طراحی دور دوم با سرعت برخورد \lr{60 km/h} (بند 5.3)، ابعاد دقیق جدول \lr{A.1} و خمیدگی ۵ درجه تنه (بند 5.6.1)، پوشش آستین‌بلند و موی مشکی (پیوست \lr{B.2.1})، پوسته توخالی کریر و گزینه چهارم \lr{mechA\_hip} (ترجیح صریح بند \lr{D.1} برای سادگی و استحکام) اجرا و در سناریوهای روز (\lr{S1}) و شب (\lr{S5}) اعتبارسنجی شد.
+\begin{table}[H]\centering\scriptsize\caption{نتایج بهینه‌سازی دور دوم و جرم CAD پوسته توخالی (۴ مکانیزم در ۶۰ کیلومتر بر ساعت)}\begin{latin}\begin{tabular}{lcccccclc}\toprule Mech & $J_1$ & $J_2$ [s] & $J_3$ [EUR] & Score & Parts & Joint & Dummy [kg] & Hard$>0.55$m [kg] \\\midrule
+mechA\_hip & 0.484 & 225.5 & 1152 & 0.071 & 30 & magnetic\_velcro & 6.36 & 0.43 \\
+mechA & 0.524 & 456.5 & 1464 & 0.260 & 62 & magnetic\_velcro & 6.71 & 0.64 \\
+mechB & 0.589 & 429.0 & 1590 & 0.285 & 56 & magnetic\_velcro & 7.06 & 0.62 \\
+mechC & 1.282 & 525.0 & 1897 & 0.557 & 42 & shear\_pin & 11.05 & 4.05 \\
+\bottomrule\end{tabular}\end{latin}\end{table}
+\begin{table}[H]\centering\scriptsize\caption{اعتبارسنجی بینایی ماشین نسخه رسمی v02 در روز (S1) و شب (S5) با YOLOv8m-pose (imgsz=1280)}\begin{latin}\begin{tabular}{llccccccc}\toprule Scen & Mech & Det [\%] & Conf & MAE [m] & Knee [$^\circ$] & $t_{\text{AEB}}$ [s] & Clr [m] & Leak [px] \\\midrule
+S1 & mechA & 71.1 & 0.770 & 0.73 & 15.2 & 1.43 & 7.33 & -5.2 \\
+S1 & mechA\_hip & 67.8 & 0.729 & 1.04 & 4.8 & 1.33 & 8.33 & -14.8 \\
+S1 & mechB & 71.1 & 0.771 & 0.86 & 16.2 & 1.33 & 8.33 & -4.7 \\
+S1 & mechC & 73.3 & 0.764 & 1.05 & 14.4 & 1.27 & 9.00 & -13.6 \\
+S5 & mechA & 63.3 & 0.645 & 0.78 & 11.4 & 1.07 & 11.00 & -2.4 \\
+S5 & mechA\_hip & 53.3 & 0.645 & 0.61 & 4.7 & 1.37 & 8.00 & -12.2 \\
+S5 & mechB & 57.8 & 0.662 & 0.90 & 14.5 & 1.60 & 5.67 & -12.6 \\
+S5 & mechC & 61.1 & 0.678 & 0.66 & 13.1 & 1.57 & 6.00 & -10.8 \\
+\bottomrule\end{tabular}\end{latin}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=0.96\textwidth]{figures/fig20_iter2_iso_4mechs_tradeoff.png}\caption{مقایسه چهار مکانیزم در دور دوم رسمی استاندارد (۶۰ کیلومتر بر ساعت): امتیاز کل، سادگی/تعداد قطعه و جرم سخت CAD توخالی.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.96\textwidth]{figures/fig21_v01_vs_v02_cv_improvement.png}\caption{کاهش ۵۸ تا ۷۰ درصدی خطای فاصله در شب (v01 به v02)، مقایسه طیف مفصل‌بندی (S6 ثابت، فقط ران D.1 و کامل) و حاشیه توقف AEB.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.94\textwidth]{figures/fig22_iter2_cad_and_render_montage.png}\caption{تأیید بصری رندر دور دوم (روز S1 و شب S5 با انحنای ۵ درجه و آستین بلند) همراه با نمای سه‌جهته CAD توخالی مکانیزم mechA\_hip.}\end{figure}

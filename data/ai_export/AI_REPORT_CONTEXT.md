@@ -174,3 +174,36 @@ scenario mechanism  detection_rate_pct  mean_confidence  depth_mae_m  depth_rmse
 - `fig17_iter1_vs_iter2_refinement.csv`
 - `fig18_pareto_parallel_coords.csv`
 - `fig19_yolo_models_benchmark.csv`
+
+
+## 8. Iteration 2 (BS ISO 19206-2:2018 Official Normative Upgrade)
+Applied Clauses: 5.3 (60 km/h), 5.4 (hand-tool repair), 5.6.1 + Annex A Table A.1 (exact dimensions + 5 deg torso lean), Annex B.2.1 (long sleeves, hair cap, matte shoes), Annex D Clause D.1 (hip-only mechA_hip), Hollow CAD shell.
+
+### Iteration 2 Optimization & Hollow CAD Results (4 Mechanisms @ 60 km/h)
+| mechanism   |   J1_impact_60kmh |   J2_dfa_sec |   J3_cost_eur |   weighted_score |   part_count | joint_type      |   cad_hollow_total_kg |   cad_dummy_kg |   cad_hard_above_055m_kg |
+|:------------|------------------:|-------------:|--------------:|-----------------:|-------------:|:----------------|----------------------:|---------------:|-------------------------:|
+| mechA_hip   |            0.4842 |        225.5 |        1152.2 |           0.071  |           30 | magnetic_velcro |                24.437 |          6.364 |                    0.435 |
+| mechA       |            0.5243 |        456.5 |        1463.5 |           0.2603 |           62 | magnetic_velcro |                23.239 |          6.715 |                    0.641 |
+| mechB       |            0.5894 |        429   |        1589.7 |           0.2854 |           56 | magnetic_velcro |                25.655 |          7.06  |                    0.621 |
+| mechC       |            1.2818 |        525   |        1897   |           0.557  |           42 | shear_pin       |                29.407 |         11.054 |                    4.046 |
+
+### CV Validation Comparison: v01 (Iter 1) vs. v02 (ISO 19206-2:2018 Iter 2) on S1 (Day) & S5 (Night)
+| ver   | scenario   | mechanism   |   detection_rate_pct |   mean_confidence |   depth_mae_m |   pose_knee_rmse_deg |   aeb_trigger_time_s |   final_clearance_m |   carrier_bbox_leakage_px |
+|:------|:-----------|:------------|---------------------:|------------------:|--------------:|---------------------:|---------------------:|--------------------:|--------------------------:|
+| v01   | S1         | mechA       |                74.44 |             0.763 |         1.157 |                14.46 |                1.5   |               6.667 |                    -11.87 |
+| v01   | S1         | mechB       |                73.33 |             0.781 |         1.104 |                15.48 |                1.633 |               5.334 |                    -11.87 |
+| v01   | S1         | mechC       |                74.44 |             0.774 |         1.117 |                17.14 |                1.667 |               5     |                    -11.71 |
+| v02   | S1         | mechA       |                71.11 |             0.77  |         0.731 |                15.15 |                1.433 |               7.334 |                     -5.24 |
+| v02   | S1         | mechA_hip   |                67.78 |             0.729 |         1.041 |                 4.77 |                1.333 |               8.334 |                    -14.77 |
+| v02   | S1         | mechB       |                71.11 |             0.771 |         0.863 |                16.22 |                1.333 |               8.334 |                     -4.68 |
+| v02   | S1         | mechC       |                73.33 |             0.764 |         1.055 |                14.43 |                1.267 |               9     |                    -13.61 |
+| v01   | S5         | mechA       |                55.56 |             0.651 |         2.105 |                12.73 |                1.667 |               5     |                     -1.72 |
+| v01   | S5         | mechB       |                56.67 |             0.63  |         2.129 |                12.38 |                1.6   |               5.667 |                    -13.06 |
+| v01   | S5         | mechC       |                60    |             0.637 |         2.165 |                12.82 |                1.7   |               4.667 |                    -12.24 |
+| v02   | S5         | mechA       |                63.33 |             0.645 |         0.776 |                11.41 |                1.067 |              11     |                     -2.43 |
+| v02   | S5         | mechA_hip   |                53.33 |             0.645 |         0.615 |                 4.67 |                1.367 |               8     |                    -12.21 |
+| v02   | S5         | mechB       |                57.78 |             0.662 |         0.9   |                14.46 |                1.6   |               5.667 |                    -12.58 |
+| v02   | S5         | mechC       |                61.11 |             0.678 |         0.657 |                13.11 |                1.567 |               6     |                    -10.77 |
+
+Total PNG figures in docs/figures/: 22
+Total numerical CSVs in data/ai_export/tables/: 25

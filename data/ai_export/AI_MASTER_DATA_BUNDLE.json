@@ -33,7 +33,9 @@
     "fig16_tipping_stability.csv": "data/ai_export/tables/fig16_tipping_stability.csv",
     "fig17_iter1_vs_iter2_refinement.csv": "data/ai_export/tables/fig17_iter1_vs_iter2_refinement.csv",
     "fig18_pareto_parallel_coords.csv": "data/ai_export/tables/fig18_pareto_parallel_coords.csv",
-    "fig19_yolo_models_benchmark.csv": "data/ai_export/tables/fig19_yolo_models_benchmark.csv"
+    "fig19_yolo_models_benchmark.csv": "data/ai_export/tables/fig19_yolo_models_benchmark.csv",
+    "fig20_iter2_iso_4mechs.csv": "data/ai_export/tables/fig20_iter2_iso_4mechs.csv",
+    "fig21_v01_vs_v02_cv_improvement.csv": "data/ai_export/tables/fig21_v01_vs_v02_cv_improvement.csv"
   },
   "gait_rmse_deg": {
     "mechA_1stage_knee": 6.03,
@@ -500,5 +502,266 @@
       "mean_conf": 0.769,
       "depth_mae_m": 0.805
     }
-  ]
+  ],
+  "database_counts": {
+    "evaluations": 3024,
+    "pareto_front": 1537,
+    "cv_summary": 26
+  },
+  "iteration_2_iso_2018_60kmh": {
+    "standard_clauses_applied": [
+      "Clause 5.3: 60 km/h vehicle impact safety (<= cosmetic damage)",
+      "Clause 5.4: Field repairability with hand tools",
+      "Clause 5.6.1 & Annex A Table A.1: 1800mm height, 923mm H-point, 500mm shoulder width, 235mm torso depth, 5 deg forward lean",
+      "Annex B.2.1: Long-sleeved black t-shirt, blue jeans, black hair cap, non-reflective skin",
+      "Annex D Clause D.1/D.2: Hip-only preferred articulation (mechA_hip) & knee/ankle velocity corridors",
+      "Annex F: Magnetic breakaway locking device on low-profile over-runnable carrier"
+    ],
+    "selected_4_mechanisms": [
+      {
+        "mechanism": "mechA_hip",
+        "J1_impact_60kmh": 0.4842,
+        "J2_dfa_sec": 225.5,
+        "J3_cost_eur": 1152.2,
+        "weighted_score": 0.071,
+        "part_count": 30,
+        "joint_type": "magnetic_velcro",
+        "foam_t_mm": 46.1,
+        "foam_rho_kg_m3": 28.78,
+        "cad_hollow_total_kg": 24.437,
+        "cad_dummy_kg": 6.364,
+        "cad_hard_above_055m_kg": 0.435,
+        "knee_vel_rmse_ms": 0.753,
+        "ankle_vel_rmse_ms": 0.655,
+        "feasible": 0,
+        "constraint_violation": 0.053
+      },
+      {
+        "mechanism": "mechA",
+        "J1_impact_60kmh": 0.5243,
+        "J2_dfa_sec": 456.5,
+        "J3_cost_eur": 1463.5,
+        "weighted_score": 0.2603,
+        "part_count": 62,
+        "joint_type": "magnetic_velcro",
+        "foam_t_mm": 68.3,
+        "foam_rho_kg_m3": 28.13,
+        "cad_hollow_total_kg": 23.239,
+        "cad_dummy_kg": 6.715,
+        "cad_hard_above_055m_kg": 0.641,
+        "knee_vel_rmse_ms": 0.067,
+        "ankle_vel_rmse_ms": 0.288,
+        "feasible": 1,
+        "constraint_violation": 0.0
+      },
+      {
+        "mechanism": "mechB",
+        "J1_impact_60kmh": 0.5894,
+        "J2_dfa_sec": 429.0,
+        "J3_cost_eur": 1589.7,
+        "weighted_score": 0.2854,
+        "part_count": 56,
+        "joint_type": "magnetic_velcro",
+        "foam_t_mm": 59.6,
+        "foam_rho_kg_m3": 31.61,
+        "cad_hollow_total_kg": 25.655,
+        "cad_dummy_kg": 7.06,
+        "cad_hard_above_055m_kg": 0.621,
+        "knee_vel_rmse_ms": 0.033,
+        "ankle_vel_rmse_ms": 0.115,
+        "feasible": 0,
+        "constraint_violation": 0.012
+      },
+      {
+        "mechanism": "mechC",
+        "J1_impact_60kmh": 1.2818,
+        "J2_dfa_sec": 525.0,
+        "J3_cost_eur": 1897.0,
+        "weighted_score": 0.557,
+        "part_count": 42,
+        "joint_type": "shear_pin",
+        "foam_t_mm": 70.0,
+        "foam_rho_kg_m3": 28.03,
+        "cad_hollow_total_kg": 29.407,
+        "cad_dummy_kg": 11.054,
+        "cad_hard_above_055m_kg": 4.046,
+        "knee_vel_rmse_ms": 0.013,
+        "ankle_vel_rmse_ms": 0.04,
+        "feasible": 1,
+        "constraint_violation": 0.0
+      }
+    ],
+    "cv_v01_vs_v02_S1_S5": [
+      {
+        "ver": "v01",
+        "scenario": "S1",
+        "mechanism": "mechA",
+        "detection_rate_pct": 74.44,
+        "mean_confidence": 0.763,
+        "depth_mae_m": 1.157,
+        "pose_knee_rmse_deg": 14.46,
+        "aeb_trigger_time_s": 1.5,
+        "final_clearance_m": 6.667,
+        "carrier_bbox_leakage_px": -11.87
+      },
+      {
+        "ver": "v01",
+        "scenario": "S1",
+        "mechanism": "mechB",
+        "detection_rate_pct": 73.33,
+        "mean_confidence": 0.781,
+        "depth_mae_m": 1.104,
+        "pose_knee_rmse_deg": 15.48,
+        "aeb_trigger_time_s": 1.633,
+        "final_clearance_m": 5.334,
+        "carrier_bbox_leakage_px": -11.87
+      },
+      {
+        "ver": "v01",
+        "scenario": "S1",
+        "mechanism": "mechC",
+        "detection_rate_pct": 74.44,
+        "mean_confidence": 0.774,
+        "depth_mae_m": 1.117,
+        "pose_knee_rmse_deg": 17.14,
+        "aeb_trigger_time_s": 1.667,
+        "final_clearance_m": 5.0,
+        "carrier_bbox_leakage_px": -11.71
+      },
+      {
+        "ver": "v02",
+        "scenario": "S1",
+        "mechanism": "mechA",
+        "detection_rate_pct": 71.11,
+        "mean_confidence": 0.77,
+        "depth_mae_m": 0.731,
+        "pose_knee_rmse_deg": 15.15,
+        "aeb_trigger_time_s": 1.433,
+        "final_clearance_m": 7.334,
+        "carrier_bbox_leakage_px": -5.24
+      },
+      {
+        "ver": "v02",
+        "scenario": "S1",
+        "mechanism": "mechA_hip",
+        "detection_rate_pct": 67.78,
+        "mean_confidence": 0.729,
+        "depth_mae_m": 1.041,
+        "pose_knee_rmse_deg": 4.77,
+        "aeb_trigger_time_s": 1.333,
+        "final_clearance_m": 8.334,
+        "carrier_bbox_leakage_px": -14.77
+      },
+      {
+        "ver": "v02",
+        "scenario": "S1",
+        "mechanism": "mechB",
+        "detection_rate_pct": 71.11,
+        "mean_confidence": 0.771,
+        "depth_mae_m": 0.863,
+        "pose_knee_rmse_deg": 16.22,
+        "aeb_trigger_time_s": 1.333,
+        "final_clearance_m": 8.334,
+        "carrier_bbox_leakage_px": -4.68
+      },
+      {
+        "ver": "v02",
+        "scenario": "S1",
+        "mechanism": "mechC",
+        "detection_rate_pct": 73.33,
+        "mean_confidence": 0.764,
+        "depth_mae_m": 1.055,
+        "pose_knee_rmse_deg": 14.43,
+        "aeb_trigger_time_s": 1.267,
+        "final_clearance_m": 9.0,
+        "carrier_bbox_leakage_px": -13.61
+      },
+      {
+        "ver": "v01",
+        "scenario": "S5",
+        "mechanism": "mechA",
+        "detection_rate_pct": 55.56,
+        "mean_confidence": 0.651,
+        "depth_mae_m": 2.105,
+        "pose_knee_rmse_deg": 12.73,
+        "aeb_trigger_time_s": 1.667,
+        "final_clearance_m": 5.0,
+        "carrier_bbox_leakage_px": -1.72
+      },
+      {
+        "ver": "v01",
+        "scenario": "S5",
+        "mechanism": "mechB",
+        "detection_rate_pct": 56.67,
+        "mean_confidence": 0.63,
+        "depth_mae_m": 2.129,
+        "pose_knee_rmse_deg": 12.38,
+        "aeb_trigger_time_s": 1.6,
+        "final_clearance_m": 5.667,
+        "carrier_bbox_leakage_px": -13.06
+      },
+      {
+        "ver": "v01",
+        "scenario": "S5",
+        "mechanism": "mechC",
+        "detection_rate_pct": 60.0,
+        "mean_confidence": 0.637,
+        "depth_mae_m": 2.165,
+        "pose_knee_rmse_deg": 12.82,
+        "aeb_trigger_time_s": 1.7,
+        "final_clearance_m": 4.667,
+        "carrier_bbox_leakage_px": -12.24
+      },
+      {
+        "ver": "v02",
+        "scenario": "S5",
+        "mechanism": "mechA",
+        "detection_rate_pct": 63.33,
+        "mean_confidence": 0.645,
+        "depth_mae_m": 0.776,
+        "pose_knee_rmse_deg": 11.41,
+        "aeb_trigger_time_s": 1.067,
+        "final_clearance_m": 11.0,
+        "carrier_bbox_leakage_px": -2.43
+      },
+      {
+        "ver": "v02",
+        "scenario": "S5",
+        "mechanism": "mechA_hip",
+        "detection_rate_pct": 53.33,
+        "mean_confidence": 0.645,
+        "depth_mae_m": 0.615,
+        "pose_knee_rmse_deg": 4.67,
+        "aeb_trigger_time_s": 1.367,
+        "final_clearance_m": 8.0,
+        "carrier_bbox_leakage_px": -12.21
+      },
+      {
+        "ver": "v02",
+        "scenario": "S5",
+        "mechanism": "mechB",
+        "detection_rate_pct": 57.78,
+        "mean_confidence": 0.662,
+        "depth_mae_m": 0.9,
+        "pose_knee_rmse_deg": 14.46,
+        "aeb_trigger_time_s": 1.6,
+        "final_clearance_m": 5.667,
+        "carrier_bbox_leakage_px": -12.58
+      },
+      {
+        "ver": "v02",
+        "scenario": "S5",
+        "mechanism": "mechC",
+        "detection_rate_pct": 61.11,
+        "mean_confidence": 0.678,
+        "depth_mae_m": 0.657,
+        "pose_knee_rmse_deg": 13.11,
+        "aeb_trigger_time_s": 1.567,
+        "final_clearance_m": 6.0,
+        "carrier_bbox_leakage_px": -10.77
+      }
+    ],
+    "static_control_S6_mean_det_pct": 16.3,
+    "static_control_S6_mean_conf": 0.347
+  }
 }
