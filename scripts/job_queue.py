@@ -16,7 +16,7 @@ FEEDBACK_PATH = ROOT / "optimization" / "cv_feedback.json"
 
 
 def collect():
-    subprocess.run(["git", "pull", "--rebase"], cwd=ROOT, check=False)
+    subprocess.run(["git", "pull", "--rebase", "--autostash"], cwd=ROOT, check=False)
     conn = init_db()
     summaries = sorted(DONE_DIR.glob("*/metrics_summary.json"))
     if not summaries:

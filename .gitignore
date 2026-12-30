@@ -34,3 +34,6 @@ docs/*.bak
 
 .venv/
 local_artifacts/
+
+data/*.db-wal
+data/*.db-shm
