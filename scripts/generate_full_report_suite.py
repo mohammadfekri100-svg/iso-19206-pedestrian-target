@@ -871,6 +871,9 @@ def main():
     ].to_dict(orient="records")
     master["cv_validations_18_runs"] = cv[cv_export_cols].sort_values(["scenario", "mechanism"]).to_dict(orient="records")
     master["pearson_correlations_with_score"] = corr["weighted_score"].to_dict()
+    b19_csv = AI_TABS / "fig19_yolo_models_benchmark.csv"
+    if b19_csv.exists():
+        master["yolo_models_benchmark_fig19"] = pd.read_csv(b19_csv).to_dict(orient="records")
     master["figures_data_index"] = {p.name: str(p.relative_to(ROOT)) for p in sorted(AI_TABS.glob("*.csv"))}
 
     atomic_write_text(AI_DIR / "AI_MASTER_DATA_BUNDLE.json", json.dumps(master, indent=2) + "\n")
@@ -894,7 +897,10 @@ def main():
         "## 5. Realistic Hollow BOM Summary & Iteration 1 vs. Iteration 2 Mass Refinement",
         json.dumps(master["bom_summary"], indent=2),
         "",
-        "## 6. Available Per-Figure Numerical CSVs (`data/ai_export/tables/`)",
+        "## 6. YOLOv8 n/s/m/l Benchmark (640 vs 1280, fig19)",
+        json.dumps(master.get("yolo_models_benchmark_fig19", []), indent=2),
+        "",
+        "## 7. Available Per-Figure Numerical CSVs (`data/ai_export/tables/`)",
         *[f"- `{k}`" for k in sorted(master["figures_data_index"].keys())],
     ]
     atomic_write_text(AI_DIR / "AI_REPORT_CONTEXT.md", "\n".join(md) + "\n")
@@ -923,6 +929,7 @@ def main():
         ("fig16_exploded_cad_and_bom_stability.png", "نمای انفجاری CAD مکانیزم B، پاکت پایداری واژگونی و مقایسه هزینه/جرم BOM.", "Exploded CAD view, tipping stability envelope, and realistic BOM cost/mass."),
         ("fig17_iter1_vs_iter2_fixed_cad.png", "اصلاح جرم پوسته توخالی کریر/براکت و حذف سناریوی کنترل S6 از بازخورد دور دوم.", "Iteration 1 vs. Iteration 2 refinement (hollow CAD mass & S6-excluded feedback)."),
         ("fig18_pareto_parallel_coords.png", "نمودار مختصات موازی کل جبهه پارتو ممکن برای هر سه مکانیزم.", "Parallel coordinates across feasible Pareto front."),
+        ("fig19_yolo_models_benchmark.png", "بنچمارک سرعت (FPS)، نرخ تشخیص، اطمینان و خطای عمق مدل‌های YOLOv8 n/s/m/l در دو رزولوشن 640 و 1280.", "YOLOv8 n/s/m/l benchmark (FPS, detection rate, confidence, and depth MAE) at imgsz=640 vs. 1280."),
     ]
 
     sel_s = sel.reset_index().sort_values("weighted_score")

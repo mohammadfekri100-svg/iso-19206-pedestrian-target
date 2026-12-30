@@ -32,7 +32,8 @@
     "fig15_resolution_640_vs_1280.csv": "data/ai_export/tables/fig15_resolution_640_vs_1280.csv",
     "fig16_tipping_stability.csv": "data/ai_export/tables/fig16_tipping_stability.csv",
     "fig17_iter1_vs_iter2_refinement.csv": "data/ai_export/tables/fig17_iter1_vs_iter2_refinement.csv",
-    "fig18_pareto_parallel_coords.csv": "data/ai_export/tables/fig18_pareto_parallel_coords.csv"
+    "fig18_pareto_parallel_coords.csv": "data/ai_export/tables/fig18_pareto_parallel_coords.csv",
+    "fig19_yolo_models_benchmark.csv": "data/ai_export/tables/fig19_yolo_models_benchmark.csv"
   },
   "gait_rmse_deg": {
     "mechA_1stage_knee": 6.03,
@@ -433,5 +434,71 @@
     "J2_dfa_sec": 0.7519,
     "J3_cost_eur": 0.3716,
     "weighted_score": 1.0
-  }
+  },
+  "yolo_models_benchmark_fig19": [
+    {
+      "model": "yolov8n-pose",
+      "imgsz": 640,
+      "fps": 55.3,
+      "det_rate_pct": 60.0,
+      "mean_conf": 0.644,
+      "depth_mae_m": 0.564
+    },
+    {
+      "model": "yolov8n-pose",
+      "imgsz": 1280,
+      "fps": 53.0,
+      "det_rate_pct": 90.0,
+      "mean_conf": 0.675,
+      "depth_mae_m": 0.804
+    },
+    {
+      "model": "yolov8s-pose",
+      "imgsz": 640,
+      "fps": 75.4,
+      "det_rate_pct": 51.11,
+      "mean_conf": 0.68,
+      "depth_mae_m": 0.545
+    },
+    {
+      "model": "yolov8s-pose",
+      "imgsz": 1280,
+      "fps": 43.8,
+      "det_rate_pct": 71.11,
+      "mean_conf": 0.744,
+      "depth_mae_m": 0.866
+    },
+    {
+      "model": "yolov8m-pose",
+      "imgsz": 640,
+      "fps": 57.2,
+      "det_rate_pct": 52.22,
+      "mean_conf": 0.72,
+      "depth_mae_m": 0.538
+    },
+    {
+      "model": "yolov8m-pose",
+      "imgsz": 1280,
+      "fps": 19.6,
+      "det_rate_pct": 73.33,
+      "mean_conf": 0.781,
+      "depth_mae_m": 1.104
+    },
+    {
+      "model": "yolov8l-pose",
+      "imgsz": 640,
+      "fps": 33.3,
+      "det_rate_pct": 55.56,
+      "mean_conf": 0.748,
+      "depth_mae_m": 0.702
+    },
+    {
+      "model": "yolov8l-pose",
+      "imgsz": 1280,
+      "fps": 11.2,
+      "det_rate_pct": 77.78,
+      "mean_conf": 0.769,
+      "depth_mae_m": 0.805
+    }
+  ]
 }
