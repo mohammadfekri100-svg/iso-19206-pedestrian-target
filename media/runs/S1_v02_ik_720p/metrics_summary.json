@@ -1,0 +1,10 @@
+{
+  "video": "poc_scenario_hq.mp4",
+  "model": "yolov8m-pose.pt",
+  "detection_rate_pct": 57.78,
+  "mean_confidence": 0.81,
+  "depth_mae_m": 0.417,
+  "depth_rmse_m": 0.799,
+  "aeb_trigger_time_s": 1.433,
+  "final_clearance_m": 7.387
+}
