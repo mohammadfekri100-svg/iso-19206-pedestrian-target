@@ -1,0 +1,7 @@
+{
+  "run_id": "S5_mechB_v02_720p",
+  "mechanism": "mechB",
+  "model": "yolov8m-pose.pt",
+  "has_gt": true,
+  "submitted_at": "2026-12-30T22:16:20.931556+00:00"
+}
