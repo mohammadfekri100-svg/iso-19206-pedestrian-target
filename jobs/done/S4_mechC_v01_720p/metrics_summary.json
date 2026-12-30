@@ -1,0 +1,14 @@
+{
+  "run_id": "S4_mechC_v01_720p",
+  "mechanism": "mechC",
+  "worker": "colab_worker",
+  "imgsz": 1280,
+  "detection_rate_pct": 88.89,
+  "mean_confidence": 0.591,
+  "depth_mae_m": 1.173,
+  "depth_rmse_m": 1.399,
+  "pose_knee_rmse_deg": 29.04,
+  "aeb_trigger_time_s": 1.467,
+  "final_clearance_m": 7.864,
+  "carrier_bbox_leakage_px": -15.36
+}
