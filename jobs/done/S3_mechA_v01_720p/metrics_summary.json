@@ -1,0 +1,14 @@
+{
+  "run_id": "S3_mechA_v01_720p",
+  "mechanism": "mechA",
+  "worker": "colab_worker",
+  "imgsz": 1280,
+  "detection_rate_pct": 48.89,
+  "mean_confidence": 0.77,
+  "depth_mae_m": 1.257,
+  "depth_rmse_m": 2.94,
+  "pose_knee_rmse_deg": 13.7,
+  "aeb_trigger_time_s": 1.433,
+  "final_clearance_m": 5.786,
+  "carrier_bbox_leakage_px": -17.42
+}
