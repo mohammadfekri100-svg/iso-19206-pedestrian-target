@@ -37,3 +37,4 @@ local_artifacts/
 
 data/*.db-wal
 data/*.db-shm
+data/ai_export/iso_19206_2_extracted.txt
