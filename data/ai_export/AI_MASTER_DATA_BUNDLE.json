@@ -1,0 +1,437 @@
+{
+  "project": "ISO 19206-2 Pedestrian Target + Low-Profile Carrier Design & Closed-Loop Validation",
+  "weights": {
+    "J2_simplicity": 0.5,
+    "J1_impact": 0.3,
+    "J3_cost": 0.2
+  },
+  "notes": [
+    "Iteration 1 uses placeholder typical walking curves and EUR cost assumptions.",
+    "S6 is a negative control (static legs) proving articulation necessity; excluded from Iter 2 CV feedback.",
+    "Solid CAD mass (Iter 1) overestimates carrier/bracket mass because shells were modeled solid; hollow realistic BOM/Iter 2 mass is included in fig17 and BOM tables."
+  ],
+  "figures_data_index": {
+    "bom_mechA.csv": "data/ai_export/tables/bom_mechA.csv",
+    "bom_mechB.csv": "data/ai_export/tables/bom_mechB.csv",
+    "bom_mechC.csv": "data/ai_export/tables/bom_mechC.csv",
+    "fig01_gait_kinematics.csv": "data/ai_export/tables/fig01_gait_kinematics.csv",
+    "fig02_pareto_3panels.csv": "data/ai_export/tables/fig02_pareto_3panels.csv",
+    "fig03_nsga2_convergence.csv": "data/ai_export/tables/fig03_nsga2_convergence.csv",
+    "fig04_score_and_radar.csv": "data/ai_export/tables/fig04_score_and_radar.csv",
+    "fig05_cad_mass_breakdown.csv": "data/ai_export/tables/fig05_cad_mass_breakdown.csv",
+    "fig06_sensitivity_4panel.csv": "data/ai_export/tables/fig06_sensitivity_4panel.csv",
+    "fig07_correlation_heatmap.csv": "data/ai_export/tables/fig07_correlation_heatmap.csv",
+    "fig08_cv_scenario_heatmaps.csv": "data/ai_export/tables/fig08_cv_scenario_heatmaps.csv",
+    "fig09_ablation_and_trajectories.csv": "data/ai_export/tables/fig09_ablation_and_trajectories.csv",
+    "fig10_carrier_leakage_and_aeb.csv": "data/ai_export/tables/fig10_carrier_leakage_and_aeb.csv",
+    "fig11_scenarios_metadata.csv": "data/ai_export/tables/fig11_scenarios_metadata.csv",
+    "fig12_cad_views_summary.csv": "data/ai_export/tables/fig12_cad_views_summary.csv",
+    "fig13_monte_carlo_trials.csv": "data/ai_export/tables/fig13_monte_carlo_trials.csv",
+    "fig13_tornado_sensitivity.csv": "data/ai_export/tables/fig13_tornado_sensitivity.csv",
+    "fig14_impact_and_aeb_physics.csv": "data/ai_export/tables/fig14_impact_and_aeb_physics.csv",
+    "fig15_resolution_640_vs_1280.csv": "data/ai_export/tables/fig15_resolution_640_vs_1280.csv",
+    "fig16_tipping_stability.csv": "data/ai_export/tables/fig16_tipping_stability.csv",
+    "fig17_iter1_vs_iter2_refinement.csv": "data/ai_export/tables/fig17_iter1_vs_iter2_refinement.csv",
+    "fig18_pareto_parallel_coords.csv": "data/ai_export/tables/fig18_pareto_parallel_coords.csv"
+  },
+  "gait_rmse_deg": {
+    "mechA_1stage_knee": 6.03,
+    "mechA_2stage_knee": 2.98,
+    "mechB_knee": 1.06,
+    "mechC_knee": 0.35
+  },
+  "monte_carlo_robustness": {
+    "trials": 1000,
+    "win_rate_pct": {
+      "mechA": 38.6,
+      "mechB": 61.3,
+      "mechC": 0.1
+    },
+    "nominal_gap_B_minus_A": -0.0939
+  },
+  "resolution_640_vs_1280": [
+    {
+      "config": "Baseline PoC (imgsz=640)",
+      "detection_rate_pct": 57.78,
+      "first_detection_dist_m": 17.33,
+      "depth_mae_m": 0.417,
+      "mean_confidence": 0.81
+    },
+    {
+      "config": "Iter 1 Mech B (imgsz=1280)",
+      "detection_rate_pct": 73.33,
+      "first_detection_dist_m": 22.33,
+      "depth_mae_m": 1.104,
+      "mean_confidence": 0.781
+    }
+  ],
+  "bom_summary": {
+    "mechA": {
+      "total_parts_listed": 63,
+      "hollow_realistic_total_mass_kg": 18.5,
+      "dummy_only_mass_kg": 8.17,
+      "direct_bom_cost_eur": 2129.7,
+      "direct_bom_cost_mtoman_est": 181.0
+    },
+    "mechB": {
+      "total_parts_listed": 56,
+      "hollow_realistic_total_mass_kg": 17.84,
+      "dummy_only_mass_kg": 7.51,
+      "direct_bom_cost_eur": 2145.5,
+      "direct_bom_cost_mtoman_est": 182.4
+    },
+    "mechC": {
+      "total_parts_listed": 42,
+      "hollow_realistic_total_mass_kg": 20.18,
+      "dummy_only_mass_kg": 9.85,
+      "direct_bom_cost_eur": 2166.0,
+      "direct_bom_cost_mtoman_est": 184.1
+    }
+  },
+  "iter1_vs_iter2_refinement": [
+    {
+      "mechanism": "mechA",
+      "iter1_solid_total_kg": 35.93,
+      "iter2_hollow_total_kg": 18.5,
+      "iter1_solid_hard_kg": 3.95,
+      "iter2_hollow_hard_kg": 0.92,
+      "iter1_J1": 0.432,
+      "iter2_J1_refined": 0.311,
+      "iter1_cv_pen_with_S6": 4.267,
+      "iter2_cv_pen_clean": 0.0
+    },
+    {
+      "mechanism": "mechB",
+      "iter1_solid_total_kg": 30.39,
+      "iter2_hollow_total_kg": 17.84,
+      "iter1_solid_hard_kg": 1.17,
+      "iter2_hollow_hard_kg": 0.78,
+      "iter1_J1": 0.443,
+      "iter2_J1_refined": 0.376,
+      "iter1_cv_pen_with_S6": 4.025,
+      "iter2_cv_pen_clean": 0.012
+    },
+    {
+      "mechanism": "mechC",
+      "iter1_solid_total_kg": 38.68,
+      "iter2_hollow_total_kg": 20.18,
+      "iter1_solid_hard_kg": 6.14,
+      "iter2_hollow_hard_kg": 3.45,
+      "iter1_J1": 1.014,
+      "iter2_J1_refined": 0.963,
+      "iter1_cv_pen_with_S6": 4.309,
+      "iter2_cv_pen_clean": 0.0
+    }
+  ],
+  "iso_pdf_extraction": {
+    "found": true,
+    "pdf_path": "/Users/mohammad/Downloads/BS ISO 19206-2-2018--[2019-01-06--09-28-11 AM].pdf",
+    "extracted_file": "data/ai_export/iso_19206_2_extracted.txt",
+    "matched_pages": [
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      26,
+      27,
+      28,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      39,
+      40,
+      42
+    ],
+    "total_pages": 42
+  },
+  "iteration_1_selected_optima": [
+    {
+      "mechanism": "mechA",
+      "J1_impact": 0.4318,
+      "J2_dfa_sec": 456.5,
+      "J3_cost_eur": 1460.9,
+      "weighted_score": 0.1228,
+      "part_count": 62,
+      "joint_type": "magnetic_velcro",
+      "foam_rho_kg_m3": 28.08,
+      "foam_t_mm": 69.4,
+      "tube_d_mm": 22.3,
+      "carrier_h_mm": 81.0,
+      "rmse_theta_deg": 3.0,
+      "magnet_margin": 1.218
+    },
+    {
+      "mechanism": "mechB",
+      "J1_impact": 0.4426,
+      "J2_dfa_sec": 429.0,
+      "J3_cost_eur": 1555.6,
+      "weighted_score": 0.1116,
+      "part_count": 56,
+      "joint_type": "magnetic_velcro",
+      "foam_rho_kg_m3": 28.24,
+      "foam_t_mm": 69.8,
+      "tube_d_mm": 22.3,
+      "carrier_h_mm": 71.1,
+      "rmse_theta_deg": 1.06,
+      "magnet_margin": 1.228
+    },
+    {
+      "mechanism": "mechC",
+      "J1_impact": 1.0135,
+      "J2_dfa_sec": 525.0,
+      "J3_cost_eur": 1893.4,
+      "weighted_score": 0.5519,
+      "part_count": 42,
+      "joint_type": "shear_pin",
+      "foam_rho_kg_m3": 28.18,
+      "foam_t_mm": 70.0,
+      "tube_d_mm": 25.5,
+      "carrier_h_mm": 78.6,
+      "rmse_theta_deg": 0.35,
+      "magnet_margin": 1.394
+    }
+  ],
+  "cv_validations_18_runs": [
+    {
+      "scenario": "S1",
+      "mechanism": "mechA",
+      "detection_rate_pct": 74.44,
+      "mean_confidence": 0.763,
+      "depth_mae_m": 1.157,
+      "depth_rmse_m": 2.252,
+      "pose_knee_rmse_deg": 14.46,
+      "aeb_trigger_time_s": 1.5,
+      "final_clearance_m": 6.667,
+      "carrier_bbox_leakage_px": -11.87
+    },
+    {
+      "scenario": "S1",
+      "mechanism": "mechB",
+      "detection_rate_pct": 73.33,
+      "mean_confidence": 0.781,
+      "depth_mae_m": 1.104,
+      "depth_rmse_m": 2.236,
+      "pose_knee_rmse_deg": 15.48,
+      "aeb_trigger_time_s": 1.633,
+      "final_clearance_m": 5.334,
+      "carrier_bbox_leakage_px": -11.87
+    },
+    {
+      "scenario": "S1",
+      "mechanism": "mechC",
+      "detection_rate_pct": 74.44,
+      "mean_confidence": 0.774,
+      "depth_mae_m": 1.117,
+      "depth_rmse_m": 2.224,
+      "pose_knee_rmse_deg": 17.14,
+      "aeb_trigger_time_s": 1.667,
+      "final_clearance_m": 5.0,
+      "carrier_bbox_leakage_px": -11.71
+    },
+    {
+      "scenario": "S2",
+      "mechanism": "mechA",
+      "detection_rate_pct": 55.56,
+      "mean_confidence": 0.762,
+      "depth_mae_m": 0.848,
+      "depth_rmse_m": 0.982,
+      "pose_knee_rmse_deg": 14.74,
+      "aeb_trigger_time_s": 1.267,
+      "final_clearance_m": 6.333,
+      "carrier_bbox_leakage_px": -2.42
+    },
+    {
+      "scenario": "S2",
+      "mechanism": "mechB",
+      "detection_rate_pct": 57.78,
+      "mean_confidence": 0.727,
+      "depth_mae_m": 0.935,
+      "depth_rmse_m": 1.231,
+      "pose_knee_rmse_deg": 14.86,
+      "aeb_trigger_time_s": 1.267,
+      "final_clearance_m": 6.333,
+      "carrier_bbox_leakage_px": -5.1
+    },
+    {
+      "scenario": "S2",
+      "mechanism": "mechC",
+      "detection_rate_pct": 56.67,
+      "mean_confidence": 0.766,
+      "depth_mae_m": 0.857,
+      "depth_rmse_m": 0.996,
+      "pose_knee_rmse_deg": 14.01,
+      "aeb_trigger_time_s": 1.267,
+      "final_clearance_m": 6.333,
+      "carrier_bbox_leakage_px": -2.86
+    },
+    {
+      "scenario": "S3",
+      "mechanism": "mechA",
+      "detection_rate_pct": 48.89,
+      "mean_confidence": 0.77,
+      "depth_mae_m": 1.257,
+      "depth_rmse_m": 2.94,
+      "pose_knee_rmse_deg": 13.7,
+      "aeb_trigger_time_s": 1.433,
+      "final_clearance_m": 5.786,
+      "carrier_bbox_leakage_px": -17.42
+    },
+    {
+      "scenario": "S3",
+      "mechanism": "mechB",
+      "detection_rate_pct": 47.78,
+      "mean_confidence": 0.757,
+      "depth_mae_m": 1.201,
+      "depth_rmse_m": 2.985,
+      "pose_knee_rmse_deg": 12.0,
+      "aeb_trigger_time_s": 1.433,
+      "final_clearance_m": 5.786,
+      "carrier_bbox_leakage_px": -17.64
+    },
+    {
+      "scenario": "S3",
+      "mechanism": "mechC",
+      "detection_rate_pct": 50.0,
+      "mean_confidence": 0.751,
+      "depth_mae_m": 1.287,
+      "depth_rmse_m": 2.93,
+      "pose_knee_rmse_deg": 11.0,
+      "aeb_trigger_time_s": 1.333,
+      "final_clearance_m": 6.897,
+      "carrier_bbox_leakage_px": -17.0
+    },
+    {
+      "scenario": "S4",
+      "mechanism": "mechA",
+      "detection_rate_pct": 83.33,
+      "mean_confidence": 0.597,
+      "depth_mae_m": 1.354,
+      "depth_rmse_m": 2.01,
+      "pose_knee_rmse_deg": 30.03,
+      "aeb_trigger_time_s": 1.5,
+      "final_clearance_m": 7.54,
+      "carrier_bbox_leakage_px": -9.38
+    },
+    {
+      "scenario": "S4",
+      "mechanism": "mechB",
+      "detection_rate_pct": 88.89,
+      "mean_confidence": 0.585,
+      "depth_mae_m": 1.102,
+      "depth_rmse_m": 1.507,
+      "pose_knee_rmse_deg": 29.12,
+      "aeb_trigger_time_s": 1.467,
+      "final_clearance_m": 7.864,
+      "carrier_bbox_leakage_px": -12.64
+    },
+    {
+      "scenario": "S4",
+      "mechanism": "mechC",
+      "detection_rate_pct": 88.89,
+      "mean_confidence": 0.591,
+      "depth_mae_m": 1.173,
+      "depth_rmse_m": 1.399,
+      "pose_knee_rmse_deg": 29.04,
+      "aeb_trigger_time_s": 1.467,
+      "final_clearance_m": 7.864,
+      "carrier_bbox_leakage_px": -15.36
+    },
+    {
+      "scenario": "S5",
+      "mechanism": "mechA",
+      "detection_rate_pct": 55.56,
+      "mean_confidence": 0.651,
+      "depth_mae_m": 2.105,
+      "depth_rmse_m": 3.762,
+      "pose_knee_rmse_deg": 12.73,
+      "aeb_trigger_time_s": 1.667,
+      "final_clearance_m": 5.0,
+      "carrier_bbox_leakage_px": -1.72
+    },
+    {
+      "scenario": "S5",
+      "mechanism": "mechB",
+      "detection_rate_pct": 56.67,
+      "mean_confidence": 0.63,
+      "depth_mae_m": 2.129,
+      "depth_rmse_m": 4.035,
+      "pose_knee_rmse_deg": 12.38,
+      "aeb_trigger_time_s": 1.6,
+      "final_clearance_m": 5.667,
+      "carrier_bbox_leakage_px": -13.06
+    },
+    {
+      "scenario": "S5",
+      "mechanism": "mechC",
+      "detection_rate_pct": 60.0,
+      "mean_confidence": 0.637,
+      "depth_mae_m": 2.165,
+      "depth_rmse_m": 3.939,
+      "pose_knee_rmse_deg": 12.82,
+      "aeb_trigger_time_s": 1.7,
+      "final_clearance_m": 4.667,
+      "carrier_bbox_leakage_px": -12.24
+    },
+    {
+      "scenario": "S6",
+      "mechanism": "mechA",
+      "detection_rate_pct": 15.56,
+      "mean_confidence": 0.341,
+      "depth_mae_m": 2.166,
+      "depth_rmse_m": 4.48,
+      "pose_knee_rmse_deg": 2.78,
+      "aeb_trigger_time_s": 1.5,
+      "final_clearance_m": 6.667,
+      "carrier_bbox_leakage_px": -46.24
+    },
+    {
+      "scenario": "S6",
+      "mechanism": "mechB",
+      "detection_rate_pct": 20.0,
+      "mean_confidence": 0.345,
+      "depth_mae_m": 1.81,
+      "depth_rmse_m": 3.948,
+      "pose_knee_rmse_deg": 2.46,
+      "aeb_trigger_time_s": 1.467,
+      "final_clearance_m": 7.0,
+      "carrier_bbox_leakage_px": -36.46
+    },
+    {
+      "scenario": "S6",
+      "mechanism": "mechC",
+      "detection_rate_pct": 13.33,
+      "mean_confidence": 0.355,
+      "depth_mae_m": 2.183,
+      "depth_rmse_m": 4.748,
+      "pose_knee_rmse_deg": 2.26,
+      "aeb_trigger_time_s": 1.467,
+      "final_clearance_m": 7.0,
+      "carrier_bbox_leakage_px": -52.71
+    }
+  ],
+  "pearson_correlations_with_score": {
+    "foam_rho_kg_m3": 0.4188,
+    "foam_t_mm": 0.0516,
+    "tube_d_mm": 0.5222,
+    "carrier_h_mm": 0.1088,
+    "part_count": -0.349,
+    "mass_kg": 0.5258,
+    "hard_mass_above_bumper_kg": 0.3943,
+    "rmse_theta_deg": -0.207,
+    "magnet_margin": 0.5153,
+    "J1_impact": 0.4892,
+    "J2_dfa_sec": 0.7519,
+    "J3_cost_eur": 0.3716,
+    "weighted_score": 1.0
+  }
+}

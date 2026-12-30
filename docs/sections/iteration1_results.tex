@@ -1,0 +1,108 @@
+\section{نتایج دور اول بهینه‌سازی چندهدفه، مدل‌سازی CAD و اعتبارسنجی ۱۸ سناریوی بینایی ماشین}
+در این بخش نتایج کامل چرخه طراحی دور اول شامل ۱۲۹۶ ارزیابی الگوریتم NSGA-II (با اولویت اول سادگی طراحی: $w_2=0.50$، ایمنی برخورد $w_1=0.30$ و هزینه $w_3=0.20$)، مدل‌سازی سالید با \lr{build123d} و اعتبارسنجی بسته ۱۸ سناریویی روی \lr{YOLOv8m-pose (imgsz=1280)} ارائه شده است. (اعداد مرجع گام‌برداری و قیمت در دور اول مقادیر نماینده هستند و در دور دوم با پیوست‌های رسمی استاندارد جایگزین می‌شوند.)
+
+\begin{table}[H]\centering\small
+\caption{مقایسه نقاط بهینه دور اول برای سه مکانیزم (امتیاز کمتر = بهتر)}
+\begin{latin}
+\begin{tabular}{lcccccccl}
+\toprule
+Mech & $J_1$ & $J_2$ [s] & $J_3$ [EUR] & Score & Parts & Joint & Foam \\
+\midrule
+mechB & 0.443 & 429.0 & 1556 & 0.112 & 56 & magnetic\_velcro & 70mm @ 28 \\
+mechA & 0.432 & 456.5 & 1461 & 0.123 & 62 & magnetic\_velcro & 69mm @ 28 \\
+mechC & 1.014 & 525.0 & 1893 & 0.552 & 42 & shear\_pin & 70mm @ 28 \\
+\bottomrule
+\end{tabular}
+\end{latin}
+\end{table}
+
+\begin{table}[H]\centering\scriptsize
+\caption{خلاصه نتایج اعتبارسنجی بینایی ماشین و AEB در هر ۶ سناریو برای هر ۳ مکانیزم (۱۸ اجرا)}
+\begin{latin}
+\begin{tabular}{llccccccc}
+\toprule
+Scen & Mech & Det [\%] & Conf & MAE [m] & Knee RMSE [$^\circ$] & $t_{\text{AEB}}$ [s] & Clr [m] & Leak [px] \\
+\midrule
+S1 & mechA & 74.4 & 0.763 & 1.16 & 14.5 & 1.50 & 6.67 & -11.9 \\
+S1 & mechB & 73.3 & 0.781 & 1.10 & 15.5 & 1.63 & 5.33 & -11.9 \\
+S1 & mechC & 74.4 & 0.774 & 1.12 & 17.1 & 1.67 & 5.00 & -11.7 \\
+S2 & mechA & 55.6 & 0.762 & 0.85 & 14.7 & 1.27 & 6.33 & -2.4 \\
+S2 & mechB & 57.8 & 0.727 & 0.94 & 14.9 & 1.27 & 6.33 & -5.1 \\
+S2 & mechC & 56.7 & 0.766 & 0.86 & 14.0 & 1.27 & 6.33 & -2.9 \\
+S3 & mechA & 48.9 & 0.770 & 1.26 & 13.7 & 1.43 & 5.79 & -17.4 \\
+S3 & mechB & 47.8 & 0.757 & 1.20 & 12.0 & 1.43 & 5.79 & -17.6 \\
+S3 & mechC & 50.0 & 0.751 & 1.29 & 11.0 & 1.33 & 6.90 & -17.0 \\
+S4 & mechA & 83.3 & 0.597 & 1.35 & 30.0 & 1.50 & 7.54 & -9.4 \\
+S4 & mechB & 88.9 & 0.585 & 1.10 & 29.1 & 1.47 & 7.86 & -12.6 \\
+S4 & mechC & 88.9 & 0.591 & 1.17 & 29.0 & 1.47 & 7.86 & -15.4 \\
+S5 & mechA & 55.6 & 0.651 & 2.10 & 12.7 & 1.67 & 5.00 & -1.7 \\
+S5 & mechB & 56.7 & 0.630 & 2.13 & 12.4 & 1.60 & 5.67 & -13.1 \\
+S5 & mechC & 60.0 & 0.637 & 2.17 & 12.8 & 1.70 & 4.67 & -12.2 \\
+S6 & mechA & 15.6 & 0.341 & 2.17 & 2.8 & 1.50 & 6.67 & -46.2 \\
+S6 & mechB & 20.0 & 0.345 & 1.81 & 2.5 & 1.47 & 7.00 & -36.5 \\
+S6 & mechC & 13.3 & 0.355 & 2.18 & 2.3 & 1.47 & 7.00 & -52.7 \\
+\bottomrule
+\end{tabular}
+\end{latin}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{figures/fig01_gait_kinematics.png}
+\caption{مقایسه ردیابی زوایای ران و زانو در چرخه گام‌برداری برای سه مکانیزم و باند تلرانس ۵ درجه.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{figures/fig02_pareto_3panels.png}
+\caption{جبهه پارتو بهینه‌سازی چندهدفه NSGA-II (ستاره‌ها: نقاط بهینه با اولویت سادگی طراحی).}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{figures/fig03_nsga2_convergence.png}
+\caption{روند همگرایی امتیاز کل، شاخص آسیب برخورد و نرخ امکان‌پذیری قیود در ۴۰ نسل.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{figures/fig04_score_and_radar.png}
+\caption{تفکیک سهم وزنی اهداف (چپ) و نمودار راداری شش‌محوره مقایسه مکانیزم‌ها (راست).}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{figures/fig05_cad_mass_breakdown.png}
+\caption{توزیع جرم زیرسیستم‌های مدل سالید build123d (چپ) و جرم سخت بالای ارتفاع ۰.۵۵ متر (راست).}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{figures/fig06_sensitivity_4panel.png}
+\caption{تحلیل حساسیت چهارمتغیره: ضخامت و چگالی فوم، قطر لوله اسکلت و نوع مفصل جداشونده.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{figures/fig07_correlation_heatmap.png}
+\caption{ماتریس همبستگی پیرسون بین متغیرهای طراحی و توابع هدف در کل ۱۲۹۶ ارزیابی پایگاه داده.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{figures/fig08_cv_scenario_heatmaps.png}
+\caption{نقشه‌های حرارتی مقایسه ۱۸ سناریوی بینایی ماشین (نرخ تشخیص، اطمینان، خطای فاصله و حاشیه AEB).}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{figures/fig09_ablation_and_trajectories.png}
+\caption{اثبات تجربی ضرورت پاهای مفصل‌دار (S1 در برابر S6) و پروفیل زمانی فاصله و اطمینان مکانیزم B.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{figures/fig10_carrier_leakage_and_aeb.png}
+\caption{نشت کادر تشخیص روی کریر کم‌ارتفاع (مقدار منفی = عدم تداخل کریر) و فاصله توقف AEB.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{figures/fig11_scenarios_visual_montage.png}
+\caption{تأیید بصری رندر هر شش سناریوی استاندارد (S1 تا S6) در Blender 5.3.1 برای مکانیزم B.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.88\textwidth]{figures/fig12_cad_views_montage.png}
+\caption{نمای سه‌جهته مدل‌های پارامتریک CAD تولیدشده با build123d برای هر سه مکانیزم.}
+\end{figure}
+

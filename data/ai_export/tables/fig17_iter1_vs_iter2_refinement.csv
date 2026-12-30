@@ -1,0 +1,4 @@
+mechanism,iter1_solid_total_kg,iter2_hollow_total_kg,iter1_solid_hard_kg,iter2_hollow_hard_kg,iter1_J1,iter2_J1_refined,iter1_cv_pen_with_S6,iter2_cv_pen_clean
+mechA,35.93,18.5,3.95,0.92,0.432,0.311,4.267,0.0
+mechB,30.39,17.84,1.17,0.78,0.443,0.376,4.025,0.012
+mechC,38.68,20.18,6.14,3.45,1.014,0.963,4.309,0.0

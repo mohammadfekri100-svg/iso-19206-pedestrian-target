@@ -1,0 +1,12 @@
+bom_id,mechanism,subsystem,material,qty,unit_mass_kg,total_mass_kg,cost_eur,cost_mtoman_est
+1,mechC,Low-profile over-runnable carrier shell (4mm composite),ABS/FRP,1,5.2,5.2,240.0,20.4
+2,mechC,Carrier drive motor + ESC + LiFePO4 battery (z<0.06m),Electromech,1,3.8,3.8,260.0,22.1
+3,mechC,Carrier guide wheels & low-friction bearings,PU/Steel,4,0.22,0.88,48.0,4.08
+4,mechC,Rear matte support mast & quick-release mount,FRP/Al,1,0.45,0.45,55.0,4.68
+5,mechC,EPP impact foam body segments (70mm @ 28 kg/m3),EPP Foam,10,0.24,2.4,188.9,16.06
+6,mechC,Hollow fiberglass skeleton tubes (OD=25.5mm),FRP Tube,6,0.28,1.68,182.1,15.48
+7,mechC,Breakaway joints (shear_pin),Neodymium/Polymer,6,0.14,0.84,192.0,16.32
+8,mechC,"Clothing shell (black shirt, blue jeans, shoes)",Matte Textile,3,0.45,1.35,65.0,5.53
+9,mechC,High-torque hip/knee joint servos (4x),BLDC/Al,4,0.55,2.2,620.0,52.7
+10,mechC,Upper torso controller + battery pack,LiPo/PCB,2,0.45,0.9,220.0,18.7
+11,mechC,Servo brackets & wiring harness,Al/Copper,4,0.12,0.48,95.0,8.08

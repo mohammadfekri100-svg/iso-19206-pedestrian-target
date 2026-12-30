@@ -1,0 +1,3 @@
+config,detection_rate_pct,first_detection_dist_m,depth_mae_m,mean_confidence
+Baseline PoC (imgsz=640),57.78,17.33,0.417,0.81
+Iter 1 Mech B (imgsz=1280),73.33,22.33,1.104,0.781

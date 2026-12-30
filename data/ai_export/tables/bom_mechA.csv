@@ -1,0 +1,12 @@
+bom_id,mechanism,subsystem,material,qty,unit_mass_kg,total_mass_kg,cost_eur,cost_mtoman_est
+1,mechA,Low-profile over-runnable carrier shell (4mm composite),ABS/FRP,1,5.2,5.2,240.0,20.4
+2,mechA,Carrier drive motor + ESC + LiFePO4 battery (z<0.06m),Electromech,1,3.8,3.8,260.0,22.1
+3,mechA,Carrier guide wheels & low-friction bearings,PU/Steel,4,0.22,0.88,48.0,4.08
+4,mechA,Rear matte support mast & quick-release mount,FRP/Al,1,0.45,0.45,55.0,4.68
+5,mechA,EPP impact foam body segments (69mm @ 28 kg/m3),EPP Foam,10,0.24,2.4,188.0,15.98
+6,mechA,Hollow fiberglass skeleton tubes (OD=22.3mm),FRP Tube,6,0.28,1.68,168.7,14.34
+7,mechA,Breakaway joints (magnetic_velcro),Neodymium/Polymer,6,0.14,0.84,510.0,43.35
+8,mechA,"Clothing shell (black shirt, blue jeans, shoes)",Matte Textile,3,0.45,1.35,65.0,5.53
+9,mechA,Two-stage geared hip-knee pushrod linkage (Al 6061),Al 6061,12,0.08,0.96,340.0,28.9
+10,mechA,Carrier-to-pelvis bevel/crank transmission,Steel/POM,8,0.09,0.72,200.0,17.0
+11,mechA,"Linkage fasteners, bushings & rod ends",Steel/Brass,11,0.02,0.22,55.0,4.68

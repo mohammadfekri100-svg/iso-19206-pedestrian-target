@@ -1,0 +1,12 @@
+bom_id,mechanism,subsystem,material,qty,unit_mass_kg,total_mass_kg,cost_eur,cost_mtoman_est
+1,mechB,Low-profile over-runnable carrier shell (4mm composite),ABS/FRP,1,5.2,5.2,240.0,20.4
+2,mechB,Carrier drive motor + ESC + LiFePO4 battery (z<0.06m),Electromech,1,3.8,3.8,260.0,22.1
+3,mechB,Carrier guide wheels & low-friction bearings,PU/Steel,4,0.22,0.88,48.0,4.08
+4,mechB,Rear matte support mast & quick-release mount,FRP/Al,1,0.45,0.45,55.0,4.68
+5,mechB,EPP impact foam body segments (70mm @ 28 kg/m3),EPP Foam,10,0.24,2.4,188.8,16.05
+6,mechB,Hollow fiberglass skeleton tubes (OD=22.3mm),FRP Tube,6,0.28,1.68,168.7,14.34
+7,mechB,Breakaway joints (magnetic_velcro),Neodymium/Polymer,6,0.14,0.84,510.0,43.35
+8,mechB,"Clothing shell (black shirt, blue jeans, shoes)",Matte Textile,3,0.45,1.35,65.0,5.53
+9,mechB,"Timing pulleys (hip & knee, POM/Al)",POM/Al,8,0.05,0.4,190.0,16.15
+10,mechB,HTD timing belts & braided Dyneema cables,PU/Dyneema,6,0.04,0.24,165.0,14.03
+11,mechB,Carrier transmission coupling & tensioners,Al 6061,10,0.06,0.6,255.0,21.68

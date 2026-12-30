@@ -1,0 +1,4 @@
+mechanism,contrib_J2_050,contrib_J1_030,contrib_J3_020,weighted_score,radar_simplicity,radar_safety,radar_cost_eff,radar_kin_acc,radar_low_hard_mass,radar_cv_det_S1_S5
+mechA,0.0411,0.0004,0.0813,0.1228,0.9178,0.9986,0.5937,0.4,0.88,0.6356
+mechB,0.0,0.0043,0.1073,0.1116,1.0,0.9857,0.4637,0.788,0.8629,0.6489
+mechC,0.1435,0.2084,0.2,0.5519,0.713,0.3053,0.0,0.93,0.1857,0.66

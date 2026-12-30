@@ -1,0 +1,7 @@
+scenario,name,v_ped_kmh,v_car_kmh,d_start,duration,mode,occlusion,static_legs,sample_frame
+S1,CPNA_Day,5.0,36.0,30.0,3.0,crossing_day,False,False,local_artifacts/S1_mechB_v01_720p/frames/frame_0060.png
+S2,CPFA_Fast,8.0,50.0,40.0,3.0,crossing_day,False,False,local_artifacts/S2_mechB_v01_720p/frames/frame_0060.png
+S3,CPNO_Occl,5.0,40.0,32.0,3.0,crossing_day,True,False,local_artifacts/S3_mechB_v01_720p/frames/frame_0060.png
+S4,CPLA_Long,5.0,40.0,30.0,3.0,longitudinal,False,False,local_artifacts/S4_mechB_v01_720p/frames/frame_0060.png
+S5,CPNA_Night,5.0,36.0,30.0,3.0,crossing_night,False,False,local_artifacts/S5_mechB_v01_720p/frames/frame_0060.png
+S6,Control_St,5.0,36.0,30.0,3.0,crossing_day,False,True,local_artifacts/S6_mechB_v01_720p/frames/frame_0060.png
