@@ -1,0 +1,9 @@
+numpy
+pandas
+scipy
+matplotlib
+seaborn
+tqdm
+pymoo
+trimesh
+build123d

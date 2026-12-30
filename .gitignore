@@ -31,3 +31,6 @@ media/runs/*/frames/
 docs/*.bak
 
 !jobs/pending/**/*.mp4
+
+.venv/
+local_artifacts/
