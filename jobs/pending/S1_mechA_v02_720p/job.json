@@ -1,0 +1,7 @@
+{
+  "run_id": "S1_mechA_v02_720p",
+  "mechanism": "mechA",
+  "model": "yolov8m-pose.pt",
+  "has_gt": true,
+  "submitted_at": "2026-12-30T22:13:37.081006+00:00"
+}
