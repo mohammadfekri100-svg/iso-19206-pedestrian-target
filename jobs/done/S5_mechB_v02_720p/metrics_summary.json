@@ -1,0 +1,14 @@
+{
+  "run_id": "S5_mechB_v02_720p",
+  "mechanism": "mechB",
+  "worker": "colab_worker",
+  "imgsz": 1280,
+  "detection_rate_pct": 57.78,
+  "mean_confidence": 0.662,
+  "depth_mae_m": 0.9,
+  "depth_rmse_m": 2.226,
+  "pose_knee_rmse_deg": 14.46,
+  "aeb_trigger_time_s": 1.6,
+  "final_clearance_m": 5.667,
+  "carrier_bbox_leakage_px": -12.58
+}
