@@ -105,14 +105,14 @@ anchor = r"\section{مدل‌سازی دقیق اقتصادی و هزینه تع
 if start_marker in txt and end_marker in txt:
     txt = re.sub(
         re.escape(start_marker) + r".*?" + re.escape(end_marker),
-        new_section.strip(),
+        lambda _: new_section.strip(),
         txt,
         flags=re.DOTALL,
     )
 elif start_marker in txt and anchor in txt:
     txt = re.sub(
         re.escape(start_marker) + r".*?(?=" + re.escape(anchor) + r")",
-        new_section.strip() + "\n\n",
+        lambda _: new_section.strip() + "\n\n",
         txt,
         flags=re.DOTALL,
     )
