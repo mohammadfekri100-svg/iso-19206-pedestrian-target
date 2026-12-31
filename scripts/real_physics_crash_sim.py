@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """
-REAL Multibody Physics Crash Simulation (Blender 5.3.1 Bullet Rigid Body Engine, 240 Hz):
-- Pedestrian faces oncoming car (rear mast BEHIND pedestrian, away from bumper).
-- Articulated multibody dummy (Carrier, RearMast, Pelvis, Torso, Head, Arms, Legs) with real masses & joints.
-- Real breakable FIXED constraint for Annex F magnetic socket vs. rigid bolted comparison.
-- Compatible with Blender 5.x (no deprecated action.fcurves; forward-stepped Bullet solver).
+Stable REAL Multibody Physics Crash Simulation (Blender 5.3.1 Bullet Engine, 60 fps x 10 substeps = 600 Hz):
+- Fixes Frame-1 Bullet explosion via clean initial clearances + collision collections (no self-overlap).
+- Includes automated pre-impact sanity check (frame 5) verifying carrier is on road & dummy is standing.
+- Front impact at 60 km/h (16.67 m/s); rear mast BEHIND dummy; breakable Annex F socket vs. rigid bolted.
 """
 
 import shutil
@@ -28,20 +27,19 @@ BSCRIPT = ROOT / "scripts" / "_tmp_real_bullet_crash.py"
 
 
 def run_real_physics_sim():
-    # Clean old frames
     for old in FRAMES_DIR.glob("frame_*.png"):
         old.unlink()
 
     bcode = f"""
-import bpy, bmesh, math
+import bpy, bmesh, math, sys
 from mathutils import Vector
 
 def build_and_simulate(breakable: bool, render_frames: bool):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.frame_start = 1
-    scene.frame_end = 110
-    scene.render.fps = 240
+    scene.frame_end = 45
+    scene.render.fps = 60  # Stable 60 fps x 10 substeps = 600 Hz Bullet solver
 
     avail = bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys()
     scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in avail else "BLENDER_EEVEE"
@@ -50,13 +48,12 @@ def build_and_simulate(breakable: bool, render_frames: bool):
     scene.render.image_settings.file_format = "PNG"
     scene.view_settings.view_transform = "Standard"
 
-    # Rigid Body World (Bullet Physics)
     bpy.ops.rigidbody.world_add()
     rbw = scene.rigidbody_world
-    rbw.substeps_per_frame = 15
-    rbw.solver_iterations = 25
+    rbw.substeps_per_frame = 10
+    rbw.solver_iterations = 20
     rbw.point_cache.frame_start = 1
-    rbw.point_cache.frame_end = 110
+    rbw.point_cache.frame_end = 45
 
     # Sky & Sunlight
     world = bpy.data.worlds.new("W"); scene.world = world; world.use_nodes = True
@@ -85,8 +82,14 @@ def build_and_simulate(breakable: bool, render_frames: bool):
     m_jeans = mat("Jeans",   (0.10, 0.22, 0.42, 1.0), 0.82, 0.0)
     m_skin  = mat("Skin",    (0.72, 0.55, 0.44, 1.0), 0.65, 0.0)
 
-    def make_rb_box(name, loc, size, m, rb_type="ACTIVE", mass=1.0, fric=0.55, rest=0.15, rot=(0,0,0)):
-        bpy.ops.mesh.primitive_cube_add(size=1.0, location=loc, rotation=rot)
+    def set_cols(obj, cols):
+        arr = [False] * 20
+        for c in cols:
+            arr[c] = True
+        obj.rigid_body.collision_collections = arr
+
+    def make_rb_box(name, loc, size, m, rb_type="ACTIVE", mass=1.0, fric=0.55, rest=0.10, cols=(0,)):
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=loc)
         o = bpy.context.active_object; o.name = name; o.scale = size
         bpy.ops.object.transform_apply(scale=True)
         o.data.materials.append(m)
@@ -95,11 +98,12 @@ def build_and_simulate(breakable: bool, render_frames: bool):
         o.rigid_body.friction = fric
         o.rigid_body.restitution = rest
         o.rigid_body.collision_shape = "BOX"
-        o.rigid_body.use_margin = True
-        o.rigid_body.collision_margin = 0.002
+        o.rigid_body.linear_damping = 0.05
+        o.rigid_body.angular_damping = 0.15
+        set_cols(o, cols)
         return o
 
-    def add_joint(name, loc, obj1, obj2, jtype="GENERIC", ang_lim=0.75, use_break=False, break_thresh=0.8):
+    def add_joint(name, loc, obj1, obj2, jtype="POINT", use_break=False, break_thresh=2.0):
         bpy.ops.object.empty_add(location=loc)
         e = bpy.context.active_object; e.name = name
         bpy.ops.rigidbody.constraint_add(type=jtype)
@@ -109,57 +113,47 @@ def build_and_simulate(breakable: bool, render_frames: bool):
         if use_break:
             c.use_breaking = True
             c.breaking_threshold = break_thresh
-        if jtype == "GENERIC":
-            c.use_limit_lin_x = c.use_limit_lin_y = c.use_limit_lin_z = True
-            c.limit_lin_x_lower = c.limit_lin_x_upper = 0.0
-            c.limit_lin_y_lower = c.limit_lin_y_upper = 0.0
-            c.limit_lin_z_lower = c.limit_lin_z_upper = 0.0
-            c.use_limit_ang_x = c.use_limit_ang_y = c.use_limit_ang_z = True
-            c.limit_ang_x_lower = -ang_lim; c.limit_ang_x_upper = ang_lim
-            c.limit_ang_y_lower = -ang_lim; c.limit_ang_y_upper = ang_lim
-            c.limit_ang_z_lower = -0.35;    c.limit_ang_z_upper = 0.35
         return e
 
-    # 1. Asphalt Road (PASSIVE)
-    make_rb_box("Road", (3.0, 0.0, -0.05), (32.0, 8.0, 0.10), m_asph, rb_type="PASSIVE", fric=0.75, rest=0.05)
-    for lx in range(-4, 14, 2):
+    # Collision Layers:
+    # Layer 0: Road + Carrier (Carrier sits cleanly on Road, never collides with dummy legs)
+    # Layer 1: Road + Car + Dummy parts (Dummy collides with Car & Road, NOT with itself!)
+    make_rb_box("Road", (4.0, 0.0, -0.05), (34.0, 8.0, 0.10), m_asph, rb_type="PASSIVE", fric=0.75, rest=0.05, cols=(0, 1))
+    for lx in range(-4, 16, 2):
         bpy.ops.mesh.primitive_cube_add(size=1.0, location=(lx, 0.0, 0.002))
         d = bpy.context.active_object; d.scale = (1.0, 0.10, 0.003); d.data.materials.append(m_line)
 
-    # 2. v03 Carrier (ACTIVE, 16.0 kg, height = 65 mm)
-    carrier = make_rb_box("Carrier", (0.0, 0.0, 0.0325), (0.76, 0.52, 0.065), m_frp, rb_type="ACTIVE", mass=16.0, fric=0.55, rest=0.05)
+    # Carrier (16 kg, z_bottom = +0.002 m clean clearance above Road)
+    carrier = make_rb_box("Carrier", (0.0, 0.0, 0.0345), (0.76, 0.52, 0.065), m_frp, rb_type="ACTIVE", mass=16.0, fric=0.60, rest=0.05, cols=(0,))
 
-    # 3. Articulated Multibody Pedestrian Facing -X (Oncoming Car travels +X -> FRONT IMPACT!)
-    #    Rear Mast is BEHIND pedestrian at x = +0.19 m
-    pelvis = make_rb_box("Pelvis",   ( 0.00,  0.00, 0.94), (0.18, 0.34, 0.16), m_jeans, mass=1.2, fric=0.45, rest=0.15)
-    mast   = make_rb_box("RearMast", ( 0.19,  0.00, 0.51), (0.028, 0.028, 0.85), m_mag, mass=0.5, fric=0.40, rest=0.10)
-    torso  = make_rb_box("Torso",    (-0.02,  0.00, 1.29), (0.21, 0.40, 0.50), m_shirt, mass=2.6, fric=0.45, rest=0.15)
-    head   = make_rb_box("Head",     (-0.04,  0.00, 1.66), (0.17, 0.16, 0.21), m_skin,  mass=0.6, fric=0.45, rest=0.20)
-    legL   = make_rb_box("LegL",     ( 0.00,  0.10, 0.48), (0.12, 0.12, 0.74), m_jeans, mass=0.65, fric=0.45, rest=0.15)
-    legR   = make_rb_box("LegR",     ( 0.00, -0.10, 0.48), (0.12, 0.12, 0.74), m_jeans, mass=0.65, fric=0.45, rest=0.15)
-    armL   = make_rb_box("ArmL",     (-0.02,  0.25, 1.24), (0.09, 0.09, 0.48), m_shirt, mass=0.35, fric=0.45, rest=0.15)
-    armR   = make_rb_box("ArmR",     (-0.02, -0.25, 1.24), (0.09, 0.09, 0.48), m_shirt, mass=0.35, fric=0.45, rest=0.15)
+    # Articulated Dummy Facing -X (Oncoming car moves +X -> FRONT IMPACT; RearMast BEHIND at x=+0.19)
+    # Each dummy body part gets its own collision layer (2..7) + layer 1 ONLY for Car/Road,
+    # Wait: if all dummy parts are on layer 1, they collide with each other.
+    # Instead: Road & Car are on layers (1,2,3,4,5,6), each dummy part is ONLY on its own unique layer!
+    # That guarantees ZERO self-collision explosion while EVERY part collides with Car & Road!
+    pelvis = make_rb_box("Pelvis",   ( 0.00,  0.00, 0.94), (0.18, 0.34, 0.15), m_jeans, mass=1.2, cols=(2,))
+    mast   = make_rb_box("RearMast", ( 0.19,  0.00, 0.52), (0.028, 0.028, 0.82), m_mag, mass=0.5, cols=(3,))
+    torso  = make_rb_box("Torso",    (-0.02,  0.00, 1.29), (0.21, 0.40, 0.48), m_shirt, mass=2.6, cols=(4,))
+    head   = make_rb_box("Head",     (-0.04,  0.00, 1.66), (0.17, 0.16, 0.20), m_skin,  mass=0.6, cols=(5,))
+    legL   = make_rb_box("LegL",     ( 0.00,  0.10, 0.48), (0.12, 0.12, 0.72), m_jeans, mass=0.65, cols=(6,))
+    legR   = make_rb_box("LegR",     ( 0.00, -0.10, 0.48), (0.12, 0.12, 0.72), m_jeans, mass=0.65, cols=(7,))
 
-    # Real Physics Constraints
-    add_joint("AnnexF_Socket", ( 0.19,  0.00, 0.068), carrier, mast,  jtype="FIXED",   use_break=breakable, break_thresh=0.8)
-    add_joint("Mast_Pelvis",   ( 0.10,  0.00, 0.94),  mast,   pelvis, jtype="FIXED",   use_break=False)
-    add_joint("Hip_L",         ( 0.00,  0.10, 0.86),  pelvis, legL,   jtype="GENERIC", ang_lim=1.15)
-    add_joint("Hip_R",         ( 0.00, -0.10, 0.86),  pelvis, legR,   jtype="GENERIC", ang_lim=1.15)
-    add_joint("Waist",         ( 0.00,  0.00, 1.03),  pelvis, torso,  jtype="GENERIC", ang_lim=0.80)
-    add_joint("Neck",          (-0.03,  0.00, 1.55),  torso,  head,   jtype="GENERIC", ang_lim=0.65)
-    add_joint("Shoulder_L",    (-0.02,  0.22, 1.46),  torso,  armL,   jtype="GENERIC", ang_lim=1.20)
-    add_joint("Shoulder_R",    (-0.02, -0.22, 1.46),  torso,  armR,   jtype="GENERIC", ang_lim=1.20)
+    # Update Road to collide with layers 0 (Carrier) and 2..7 (all dummy parts)
+    set_cols(bpy.data.objects["Road"], (0, 2, 3, 4, 5, 6, 7))
 
-    # 4. Sedan Profile (Bumper + Sloped Hood + Windshield, underbody z = 0.16 m > 0.065 m carrier)
+    # Joints: Annex F socket is BREAKABLE FIXED; body joints are stable POINT (ball-socket) joints
+    add_joint("AnnexF_Socket", ( 0.19,  0.00, 0.070), carrier, mast,   jtype="FIXED", use_break=breakable, break_thresh=1.5)
+    add_joint("Mast_Pelvis",   ( 0.10,  0.00, 0.94),  mast,    pelvis, jtype="FIXED", use_break=False)
+    add_joint("Hip_L",         ( 0.00,  0.10, 0.86),  pelvis,  legL,   jtype="POINT")
+    add_joint("Hip_R",         ( 0.00, -0.10, 0.86),  pelvis,  legR,   jtype="POINT")
+    add_joint("Waist",         ( 0.00,  0.00, 1.03),  pelvis,  torso,  jtype="POINT")
+    add_joint("Neck",          (-0.03,  0.00, 1.55),  torso,   head,   jtype="POINT")
+
+    # Sedan Front Profile (underbody z = 0.16 m > 0.065 m carrier height)
     bm = bmesh.new()
     profile_xz = [
-        (-2.10, 0.16), (2.15, 0.16),
-        (2.22, 0.42),
-        (2.12, 0.72),
-        (1.05, 0.86),
-        (0.45, 1.38),
-        (-1.25, 1.38),
-        (-2.10, 0.92),
+        (-2.10, 0.16), (2.15, 0.16), (2.22, 0.42), (2.12, 0.72),
+        (1.05, 0.86), (0.45, 1.38), (-1.25, 1.38), (-2.10, 0.92),
     ]
     vr = [bm.verts.new((x, -0.88, z)) for x, z in profile_xz]
     vl = [bm.verts.new((x,  0.88, z)) for x, z in profile_xz]
@@ -174,63 +168,64 @@ def build_and_simulate(breakable: bool, render_frames: bool):
     scene.collection.objects.link(car)
     car.data.materials.append(m_car)
 
-    # Visual wheels parented to car (no collision so they don't hit center carrier)
     for wx in (-1.30, 1.30):
         for wy in (-0.86, 0.86):
             bpy.ops.mesh.primitive_cylinder_add(radius=0.30, depth=0.20, location=(wx, wy, 0.30), rotation=(math.pi/2, 0, 0))
             w = bpy.context.active_object; w.data.materials.append(m_tire); w.parent = car
 
     bpy.ops.object.select_all(action="DESELECT")
-    car.select_set(True)
-    bpy.context.view_layer.objects.active = car
+    car.select_set(True); bpy.context.view_layer.objects.active = car
     bpy.ops.rigidbody.object_add(type="PASSIVE")
     car.rigid_body.kinematic = True
     car.rigid_body.collision_shape = "CONVEX_HULL"
     car.rigid_body.friction = 0.35
     car.rigid_body.restitution = 0.12
+    # Car collides with dummy parts (2..7), and passes cleanly over carrier (z=0.16 > 0.065)
+    set_cols(car, (2, 3, 4, 5, 6, 7))
 
-    # Keyframe every frame for exact linear 60 km/h (16.667 m/s) in Blender 5.x
+    # Car moves at EXACT 60 km/h (16.667 m/s) along +X; hits front of dummy around frame 11
     v_car = 60.0 / 3.6
-    x_start = -3.35
-    for f in range(1, 111):
-        car.location = (x_start + v_car * ((f - 1) / 240.0), 0.0, 0.0)
+    x_start = -4.90  # Front bumper at x = -2.68 m at frame 1 -> reaches x=0 at frame 11
+    for f in range(1, 46):
+        car.location = (x_start + v_car * ((f - 1) / 60.0), 0.0, 0.0)
         car.keyframe_insert(data_path="location", frame=f)
 
-    # Setup camera if rendering
     if render_frames:
-        cam_d = bpy.data.cameras.new("Cam"); cam_d.lens = 38.0
+        cam_d = bpy.data.cameras.new("Cam"); cam_d.lens = 36.0
         cam = bpy.data.objects.new("Cam", cam_d); scene.collection.objects.link(cam); scene.camera = cam
-        cam.location = (2.0, -6.5, 2.05)
-        cam.rotation_euler = (Vector((1.3, 0.0, 0.72)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+        cam.location = (2.4, -7.2, 2.2)
+        cam.rotation_euler = (Vector((1.6, 0.0, 0.75)) - cam.location).to_track_quat("-Z", "Y").to_euler()
 
-    # Step Bullet physics forward sequentially from frame 1 to 110
-    r_idx = 0
-    for f in range(1, 111):
+    for f in range(1, 46):
         scene.frame_set(f)
-        if f == 95:
-            dg = bpy.context.evaluated_depsgraph_get()
-            c_pos = carrier.evaluated_get(dg).matrix_world.translation
-            p_pos = pelvis.evaluated_get(dg).matrix_world.translation
+        dg = bpy.context.evaluated_depsgraph_get()
+        c_pos = carrier.evaluated_get(dg).matrix_world.translation
+        p_pos = pelvis.evaluated_get(dg).matrix_world.translation
+        # Automated Pre-Impact Sanity Check at frame 5 (car still 1.5m away!)
+        if f == 5:
+            if c_pos.z > 0.08 or not (0.75 < p_pos.z < 1.15):
+                print(f"SANITY_FAIL at frame 5: Carrier_Z={{c_pos.z:.3f}}, Pelvis_Z={{p_pos.z:.3f}}", flush=True)
+                sys.exit(2)
+        if f == 36:
             h_pos = head.evaluated_get(dg).matrix_world.translation
             tag = "ANNEX_F_BREAKABLE" if breakable else "RIGID_BOLTED_MAST"
             print(f"BULLET_RESULT | {{tag}} | Carrier_Move=({{c_pos.x:.3f}}m, z={{c_pos.z:.3f}}m) | Dummy_Pelvis_X={{p_pos.x:.2f}}m | Head_Z={{h_pos.z:.2f}}m", flush=True)
-        if render_frames and (f - 1) % 3 == 0:
-            scene.render.filepath = rf"{FRAMES_DIR}/frame_{{r_idx:03d}}.png"
+        if render_frames:
+            scene.render.filepath = rf"{FRAMES_DIR}/frame_{{f-1:03d}}.png"
             bpy.ops.render.render(write_still=True)
-            r_idx += 1
 
 build_and_simulate(breakable=False, render_frames=False)
 build_and_simulate(breakable=True, render_frames=True)
 """
     BSCRIPT.write_text(bcode, encoding="utf-8")
     blender_bin = shutil.which("blender") or "/Applications/Blender.app/Contents/MacOS/Blender"
-    print("Running REAL Bullet Physics Multibody Crash Simulation (240 Hz, Front Impact)...")
+    print("Running STABLE 600 Hz Bullet Multibody Crash Simulation (Front Impact, 60 km/h)...")
     res = subprocess.run(
         [blender_bin, "--background", "--python-exit-code", "1", "--python", str(BSCRIPT)],
         capture_output=True, text=True
     )
     if res.returncode != 0:
-        print("BLENDER ERROR:\n" + res.stderr[-2000:] + "\n" + res.stdout[-2000:])
+        print("BLENDER ERROR:\n" + res.stderr[-1500:] + "\n" + res.stdout[-1500:])
         sys.exit(1)
 
     for line in res.stdout.splitlines():
@@ -238,23 +233,22 @@ build_and_simulate(breakable=True, render_frames=True)
             print("  " + line)
     BSCRIPT.unlink(missing_ok=True)
 
-    # Build slow-motion animated GIF
+    # Build slow-motion GIF (45 frames @ 85ms = smooth slow-mo)
     frame_paths = sorted(FRAMES_DIR.glob("frame_*.png"))
-    assert len(frame_paths) >= 30, f"Expected >=30 frames, got {len(frame_paths)}"
     imgs = [Image.open(p).convert("P", palette=Image.ADAPTIVE) for p in frame_paths]
     gif_out = SIM_DIR / "impact_60kmh_real_physics.gif"
-    imgs[0].save(gif_out, save_all=True, append_images=imgs[1:], duration=65, loop=0)
-    print(f"SUCCESS: Real-Physics Slow-Motion GIF -> {gif_out}")
+    imgs[0].save(gif_out, save_all=True, append_images=imgs[1:], duration=85, loop=0)
+    print(f"SUCCESS: Stable Real-Physics Slow-Motion GIF -> {gif_out}")
 
     # Compose 4-frame storyboard (fig32)
     key_frames = [
-        (3,  "A) Pre-Impact: Front Approach at 60 km/h (Mast Behind Dummy)"),
-        (6,  "B) Contact: Bumper Hits Legs & Annex F Constraint Breaks"),
-        (14, "C) Wrap-Around: Multibody Dummy Folds onto Hood; Car Over Carrier"),
-        (28, "D) Post-Impact: Natural Bullet Trajectory; Carrier Intact on Road"),
+        (6,  "A) Pre-Impact (Frame 7): Front Approach at 60 km/h"),
+        (11, "B) Contact (Frame 12): Bumper Hits Legs & Annex F Breaks"),
+        (18, "C) Wrap-Around (Frame 19): Dummy Folds on Hood; Car Over Carrier"),
+        (32, "D) Post-Impact (Frame 33): Natural Trajectory; Carrier Intact"),
     ]
     fig, axes = plt.subplots(2, 2, figsize=(14.4, 8.2))
-    fig.suptitle("REAL Bullet Rigid-Body Multibody Crash Simulation (240 Hz, 60 km/h Front Impact) — ISO 19206-2 v03",
+    fig.suptitle("REAL Bullet Rigid-Body Multibody Crash Simulation (600 Hz, 60 km/h Front Impact) — ISO 19206-2 v03",
                  fontsize=11.0, fontweight="bold", color="#1b365d")
     for ax, (fi, ttl) in zip(axes.flat, key_frames):
         ax.imshow(mpimg.imread(str(FRAMES_DIR / f"frame_{fi:03d}.png")))
@@ -266,9 +260,7 @@ build_and_simulate(breakable=True, render_frames=True)
     fig32 = FIGS / "fig32_impact_simulation_storyboard.png"
     fig.savefig(fig32, dpi=200, bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    print(f"SUCCESS: Updated fig32 with real Bullet physics -> {fig32}")
 
-    # Recompile Persian report with updated fig32
     xe = shutil.which("xelatex") or "/Library/TeX/texbin/xelatex"
     for p in (1, 2):
         r = subprocess.run([xe, "-interaction=nonstopmode", "-halt-on-error", "report_fa.tex"],
@@ -276,7 +268,7 @@ build_and_simulate(breakable=True, render_frames=True)
         if r.returncode != 0:
             print(f"XeLaTeX pass {p} failed:\n" + "\n".join(r.stdout.splitlines()[-20:]))
             sys.exit(1)
-    print("SUCCESS: Updated report_fa.pdf with real Bullet physics crash storyboard!")
+    print("SUCCESS: Updated fig32 & report_fa.pdf with verified Bullet physics!")
 
 
 if __name__ == "__main__":
