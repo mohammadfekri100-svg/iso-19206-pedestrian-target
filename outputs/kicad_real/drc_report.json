@@ -1,0 +1,270 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-31T20:17:36",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.9",
+    "schematic_parity": [],
+    "source": "pt_carrier_ctrl.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Clearance violation (board minimum clearance 0.2500 mm; actual 0.2300 mm)",
+            "items": [
+                {
+                    "description": "Via [ESTOP_IN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 152.24,
+                        "y": 101.0
+                    },
+                    "uuid": "35bf6507-85eb-4085-97ea-7d0ffc89e04b"
+                },
+                {
+                    "description": "Track [GND] on B.Cu, length 35.0000 mm",
+                    "pos": {
+                        "x": 153.27,
+                        "y": 128.0
+                    },
+                    "uuid": "3e893912-a62d-4394-a6e4-98f3d1ae3f86"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Footprint 'M3' not found in library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint H1",
+                    "pos": {
+                        "x": 102.5,
+                        "y": 74.0
+                    },
+                    "uuid": "10c33318-9f62-4375-a035-475f3421872e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "Footprint 'M3' not found in library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint H2",
+                    "pos": {
+                        "x": 194.5,
+                        "y": 74.0
+                    },
+                    "uuid": "4622e495-3cce-4885-9b3e-e7b724aba572"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "Footprint 'M3' not found in library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint H3",
+                    "pos": {
+                        "x": 102.5,
+                        "y": 136.0
+                    },
+                    "uuid": "a40ec058-25d2-4c26-bd40-f3c299038599"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "Footprint 'M3' not found in library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint H4",
+                    "pos": {
+                        "x": 194.5,
+                        "y": 136.0
+                    },
+                    "uuid": "efc0b634-5bd2-4779-a1dd-29d1d431c810"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PT'",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 109.54,
+                        "y": 82.0
+                    },
+                    "uuid": "db04a1a2-0c0a-42f1-b395-db07a2643a96"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PT'",
+            "items": [
+                {
+                    "description": "Footprint F1",
+                    "pos": {
+                        "x": 124.54,
+                        "y": 82.0
+                    },
+                    "uuid": "a77f4f42-f319-474d-9a45-2cdbd822f33b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PT'",
+            "items": [
+                {
+                    "description": "Footprint K1",
+                    "pos": {
+                        "x": 144.62,
+                        "y": 82.0
+                    },
+                    "uuid": "e55d5ca0-427c-4b07-a887-d8d7467c7f9b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PT'",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 166.54,
+                        "y": 82.0
+                    },
+                    "uuid": "4b9cc65f-e1ed-4681-809f-075e999dd6df"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PT'",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 182.81,
+                        "y": 82.0
+                    },
+                    "uuid": "70be36a1-7541-4283-a8df-6bd8d836bb01"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PT'",
+            "items": [
+                {
+                    "description": "Footprint U1",
+                    "pos": {
+                        "x": 117.16,
+                        "y": 128.0
+                    },
+                    "uuid": "b94aadd4-92f9-4c79-a355-f59485249bca"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PT'",
+            "items": [
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 139.54,
+                        "y": 128.0
+                    },
+                    "uuid": "6969be19-63f5-41d1-b8fd-1ccb2e1707fa"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PT'",
+            "items": [
+                {
+                    "description": "Footprint J4",
+                    "pos": {
+                        "x": 154.54,
+                        "y": 128.0
+                    },
+                    "uuid": "818975bd-5597-492b-a56e-17c84f207033"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PT'",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 168.27,
+                        "y": 128.0
+                    },
+                    "uuid": "d9a46b37-3b7b-4401-a93d-275e1a4169b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PT'",
+            "items": [
+                {
+                    "description": "Footprint U4",
+                    "pos": {
+                        "x": 181.54,
+                        "y": 128.0
+                    },
+                    "uuid": "293a119b-267d-46c5-ba96-2d8f48b047c2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}
