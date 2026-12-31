@@ -3,6 +3,7 @@
 \usepackage[top=2.4cm,bottom=2.4cm,left=2.2cm,right=2.5cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
+\usepackage{tikz}
 \usepackage{booktabs,array,multirow,longtable}
 \usepackage{float}
 \usepackage{xcolor}
@@ -47,7 +48,7 @@
   {\normalfont\headfont\normalsize\bfseries\color{tealeng}}
   {\thesubsection}{0.6em}{}
 
-\setlength{\headheight}{24pt}
+\setlength{\headheight}{26pt}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[R]{\footnotesize\color{navy} طراحی و اعتبارسنجی آدمک استاندارد عابر پیاده \lr{(BS ISO 19206-2:2018)}}
@@ -78,39 +79,80 @@
   \end{itemize}\par\medskip
 }
 
+\defpersianfont\coverfont[Scale=1.15,AutoFakeBold=1.8]{Moalla}
+
 \begin{document}
 
 % ==================== صفحه جلد ====================
 \begin{titlepage}
-\centering
-\vspace*{1.2cm}
-{\headfont\large\color{navy} گزارش جامع طراحی مهندسی و اعتبارسنجی سامانه آزمون خودروهای خودران و \lr{ADAS}}\par
-\vspace{0.8cm}
-\rule{\textwidth}{1.4pt}\par
-\vspace{0.6cm}
-{\headfont\LARGE\bfseries\color{navy} طراحی، مدل‌سازی پارامتریک \lr{CAD}، بهینه‌سازی چندهدفه سادگی‌محور و اعتبارسنجی حلقه بسته آدمک عابر پیاده مفصل‌دار همراه با ارابه کم‌ارتفاع}\par
-\vspace{0.4cm}
-{\large\color{tealeng} منطبق بر استاندارد بین‌المللی \lr{BS ISO 19206-2:2018} و پروتکل‌های \lr{Euro NCAP AEB VRU}}\par
-\vspace{0.6cm}
-\rule{\textwidth}{1.4pt}\par
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  % Outer & inner corporate frame
+  \draw[line width=2.2pt, navy]
+    ([xshift=1.2cm,yshift=-1.2cm]current page.north west) rectangle
+    ([xshift=-1.2cm,yshift=1.2cm]current page.south east);
+  \draw[line width=0.6pt, tealeng]
+    ([xshift=1.42cm,yshift=-1.42cm]current page.north west) rectangle
+    ([xshift=-1.42cm,yshift=1.42cm]current page.south east);
+  % Top accent bar
+  \fill[navy] ([xshift=1.42cm,yshift=-1.42cm]current page.north west) rectangle
+    ([xshift=-1.42cm,yshift=-1.78cm]current page.north east);
+\end{tikzpicture}
 
-\vspace{1.5cm}
-\begin{engbox}{خلاصه دستاوردهای کمی پروژه}
-\begin{itemize}
-  \item \textbf{پایگاه داده طراحی و بهینه‌سازی:} \lr{3024} ارزیابی الگوریتم ژنتیک چندهدفه \lr{NSGA-II} در دو دور طراحی (\lr{40 km/h} و \lr{60 km/h}) روی چهار معماری مکانیزم (\lr{mechA\_hip}، \lr{mechA}، \lr{mechB} و \lr{mechC}) همراه با تحلیل عدم قطعیت مونت‌کارلو \lr{(N=1000)}.
-  \item \textbf{مدل‌سازی مهندسی \lr{CAD} واقعی:} تولید مدل‌های سالید و پوسته توخالی با \lr{build123d} در قالب \lr{STEP/STL}، استخراج دقیق جرم و مرکز ثقل، لیست قطعات \lr{(BOM)} و ۴ نقشه مهندسی کامل با خط‌اندازه.
-  \item \textbf{اعتبارسنجی حلقه بسته بینایی ماشین و \lr{AEB}:} شبیه‌سازی فوتورئالیستیک با \lr{Blender 5.3.1} در ۶ سناریوی استاندارد (\lr{S1} تا \lr{S6}) و اجرای ۲۶ آزمایش کامل با \lr{YOLOv8m-pose (imgsz=1280)} به‌علاوه بنچمارک ۴ مقیاس شبکه عصبی \lr{(n/s/m/l)}.
-\end{itemize}
-\end{engbox}
+\vspace*{0.4cm}
+
+% TOP: University & Faculty Double Logo (Separated from Fekri Logo)
+\begin{center}
+  \includegraphics[height=2.55cm]{assets/logo_uni_double.png}
+\end{center}
+
+\vspace{0.35cm}
+\begin{center}
+  {\coverfont\Large\color{tealeng} گزارش جامع طراحی مهندسی، ساخت و اعتبارسنجی صنعتی}\\[0.55cm]
+  {\coverfont\Huge\bfseries\color{navy} طراحی و بهینه‌سازی آدمک عابر پیاده مفصل‌دار\\[0.30cm]
+  و ارابه کم‌ارتفاع آزمون \lr{AEB VRU}}\\[0.45cm]
+  {\coverfont\large\color{slate} منطبق بر استاندارد \lr{BS ISO 19206-2:2018} --- نسخه آماده ساخت \lr{(v03 Fabrication-Ready)}}\\[0.35cm]
+  \rule{0.78\textwidth}{1.2pt}
+\end{center}
+
+\vspace{0.45cm}
+\begin{center}
+  {\coverfont\normalsize\color{navy}
+  شامل طراحی مکانیکی پارامتریک \lr{(build123d)}، بهینه‌سازی چندهدفه \lr{(NSGA-II)}،\\[0.18cm]
+  اعتبارسنجی حلقه بسته بینایی ماشین \lr{(Blender + YOLOv8-pose)}، طراحی برد \lr{PCB (KiCad 10)}،\\[0.18cm]
+  فریم‌ور کنترل \lr{(ESP32-S3)} و مدل اقتصادی تعمیرات بازار ایران}
+\end{center}
+
+\vspace{0.75cm}
+
+% Corporate Document Control Block
+\begin{center}
+\renewcommand{\arraystretch}{1.38}
+\begin{tabular}{|>{\columncolor{softbg}\bfseries\color{navy}}p{3.6cm}|p{9.2cm}|}
+\hline
+کد سند مهندسی & \lr{DOC-PT-ISO19206-2026-R03} \\ \hline
+نسخه و وضعیت سند & نسخه \lr{3.0} --- نهایی و آماده ساخت کارگاهی \lr{(Release for Fabrication)} \\ \hline
+طراح و نگارنده & محمدرضا فکری \\ \hline
+مرجع استاندارد & \lr{BS ISO 19206-2:2018} و پروتکل \lr{Euro NCAP AEB VRU} \\ \hline
+تاریخ انتشار & دی‌ماه ۱۴۰۵ (\lr{December 2026}) \\ \hline
+\end{tabular}
+\end{center}
 
 \vfill
-{\large\bfseries تدوین و طراحی مهندسی:}\par
-\vspace{0.25cm}
-{\Large\headfont\bfseries محمدرضا فکری}\par
-\vspace{0.4cm}
-{\normalsize\color{gray} کد منبع، پایگاه داده آزمایش‌ها و نقشه‌های \lr{CAD}: \lr{github.com/mohammadfekri100-svg/iso-19206-pedestrian-target}}\par
-\vspace{0.6cm}
-{\normalsize نسخه گزارش: دور دوم رسمی \lr{(ISO 19206-2:2018 Compliant)} --- دی‌ماه ۱۴۰۵ / دسامبر ۲۰۲۶}
+
+% BOTTOM: Fekri Logo separated at bottom-left + Engineering Seal text at bottom-right
+\noindent
+\begin{minipage}[b]{0.58\textwidth}
+  \raggedleft
+  {\coverfont\large\color{navy} واحد تحقیق، توسعه و مهندسی کنترل}\\[0.12cm]
+  {\small\color{slate} مخزن کد، نقشه‌های \lr{CAD/PCB} و داده‌های بازتولیدپذیر:}\\
+  {\footnotesize\lr{\texttt{github.com/mohammadfekri100-svg/iso-19206-pedestrian-target}}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.36\textwidth}
+  \raggedright
+  \includegraphics[height=2.15cm]{assets/logo_fekri.jpg}
+\end{minipage}
+\vspace{0.35cm}
 \end{titlepage}
 
 \pagenumbering{roman}
