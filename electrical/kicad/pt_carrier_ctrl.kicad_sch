@@ -1,0 +1,16 @@
+(kicad_sch (version 20231120) (generator "pt_sch_gen")
+  (uuid "f41e860a-df4c-4832-99f0-ff2f3d8f1061")
+  (paper "A4")
+  (title_block
+    (title "BS ISO 19206-2:2018 Pedestrian Target Carrier Controller (PT-CTRL-REV1)")
+    (date "2026-12-31")
+    (rev "1.0")
+    (company "M. R. Fekri — Sports/Control Engineering")
+  )
+  (text "POWER BUS: 8S LiFePO4 (25.6V) -> J1 (XT60) -> F1 (35A) -> K1 (40A E-Stop Relay) -> J2 (FOC Driver)\n"
+        "LOGIC RAILS: U2 Buck Module (+12V / +5V / +3.3V) -> U1 (ESP32-S3-N16R8)\n"
+        "SAFETY & SENSORS: J3 (1024 CPR Encoder: GPIO4/5) | J4 (Annex F Hall IRQ: GPIO6, E-Stop: GPIO7)\n"
+        "COMMS & IMU: U3 (LoRa/RF Start: GPIO13) | U4 (MPU6050 I2C: GPIO11/12) | J5 (FOC PWM/DIR: GPIO9/10)"
+    (exclude_from_sim no) (at 25 40 0) (effects (font (size 2.2 2.2)) (justify left)) (uuid "3fb457f3-aaef-4b1e-a91b-79f1bf9a5c1b")
+  )
+)
