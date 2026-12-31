@@ -1,0 +1,9 @@
+{
+  "total_pull_n": 459.76,
+  "shear_release_n": 529.57,
+  "overturning_moment_nm": 29.88,
+  "required_accel_moment_nm": 20.25,
+  "lateral_break_force_at_cog_n": 33.2,
+  "accel_stability_pass": true,
+  "impact_release_pass": true
+}
