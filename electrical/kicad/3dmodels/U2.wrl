@@ -1,0 +1,95 @@
+#VRML V2.0 utf8
+Transform {
+  translation 0.0000 0.0000 0.4724
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.080 0.250 0.550
+          specularColor 0.270 0.270 0.270
+          shininess 0.60
+        }
+      }
+      geometry Box { size 13.3858 4.7244 0.7874 }
+    }
+  ]
+}
+Transform {
+  translation -3.9370 0.0000 2.1654
+  rotation 1 0 0 1.5708
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.140 0.140 0.150
+          specularColor 0.340 0.340 0.340
+          shininess 0.70
+        }
+      }
+      geometry Cylinder { radius 1.4961 height 2.7559 }
+    }
+  ]
+}
+Transform {
+  translation -3.9370 0.0000 3.5827
+  rotation 1 0 0 1.5708
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.780 0.800 0.830
+          specularColor 0.830 0.830 0.830
+          shininess 0.80
+        }
+      }
+      geometry Cylinder { radius 1.2598 height 0.1181 }
+    }
+  ]
+}
+Transform {
+  translation 0.5906 0.0000 1.9685
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.140 0.140 0.150
+          specularColor 0.270 0.270 0.270
+          shininess 0.50
+        }
+      }
+      geometry Box { size 2.9528 2.9528 2.3622 }
+    }
+  ]
+}
+Transform {
+  translation 4.3307 0.0000 2.0472
+  rotation 1 0 0 1.5708
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.140 0.140 0.150
+          specularColor 0.340 0.340 0.340
+          shininess 0.70
+        }
+      }
+      geometry Cylinder { radius 1.3386 height 2.5591 }
+    }
+  ]
+}
+Transform {
+  translation 4.3307 0.0000 3.3465
+  rotation 1 0 0 1.5708
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.780 0.800 0.830
+          specularColor 0.830 0.830 0.830
+          shininess 0.80
+        }
+      }
+      geometry Cylinder { radius 1.1024 height 0.1181 }
+    }
+  ]
+}

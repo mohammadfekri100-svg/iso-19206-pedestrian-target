@@ -70,7 +70,7 @@
       (stroke (width 0.18) (type solid)) (fill none) (layer "F.SilkS") (uuid "540127aa-761f-4c2b-a68d-42703fb7f0c0"))
     (pad "1" thru_hole rect (at -3.60 0.00) (size 4.20 4.20) (drill 2.20) (layers "*.Cu" "*.Mask") (net 2 "+24V_RAW") (uuid "80e3b690-6287-4a00-ba08-ad17512e95de"))
     (pad "2" thru_hole circle (at 3.60 0.00) (size 4.20 4.20) (drill 2.20) (layers "*.Cu" "*.Mask") (net 1 "GND") (uuid "f6450885-1982-4499-882d-614cc7121189"))
-    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/J1.step"
+    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/J1.wrl"
       (offset (xyz 0 0 0))
       (scale (xyz 1 1 1))
       (rotate (xyz 0 0 0))
@@ -88,7 +88,7 @@
       (stroke (width 0.18) (type solid)) (fill none) (layer "F.SilkS") (uuid "25d6cf09-1897-4cc5-959d-0535d1a5f242"))
     (pad "1" thru_hole rect (at -5.50 0.00) (size 3.80 3.80) (drill 1.80) (layers "*.Cu" "*.Mask") (net 2 "+24V_RAW") (uuid "fda32aba-4bda-45c9-9bfb-bacdc91b08ff"))
     (pad "2" thru_hole circle (at 5.50 0.00) (size 3.80 3.80) (drill 1.80) (layers "*.Cu" "*.Mask") (net 3 "+24V_FUSED") (uuid "c1e8c206-3e28-4e70-b3bf-cd92b22f1cfe"))
-    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/F1.step"
+    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/F1.wrl"
       (offset (xyz 0 0 0))
       (scale (xyz 1 1 1))
       (rotate (xyz 0 0 0))
@@ -108,7 +108,7 @@
     (pad "2" thru_hole circle (at 6.00 -5.00) (size 3.60 3.60) (drill 1.80) (layers "*.Cu" "*.Mask") (net 4 "+24V_SW") (uuid "356767ed-2aa8-491d-8563-7c7ac66789df"))
     (pad "3" thru_hole circle (at -6.00 5.00) (size 2.00 2.00) (drill 1.00) (layers "*.Cu" "*.Mask") (net 5 "+12V") (uuid "73cbb21d-7933-47c7-ba2a-9750a5067576"))
     (pad "4" thru_hole circle (at 6.00 5.00) (size 2.00 2.00) (drill 1.00) (layers "*.Cu" "*.Mask") (net 12 "RELAY_EN") (uuid "5eb4fb65-fcbd-44c6-88b2-efa8fa0be0ab"))
-    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/K1.step"
+    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/K1.wrl"
       (offset (xyz 0 0 0))
       (scale (xyz 1 1 1))
       (rotate (xyz 0 0 0))
@@ -126,7 +126,7 @@
       (stroke (width 0.18) (type solid)) (fill none) (layer "F.SilkS") (uuid "a4a4c171-9cfc-432b-abc4-640a77a2c8ca"))
     (pad "1" thru_hole rect (at -3.60 0.00) (size 4.20 4.20) (drill 2.20) (layers "*.Cu" "*.Mask") (net 4 "+24V_SW") (uuid "2dd87ae5-5b3e-4e81-918c-6fba3c4e5a45"))
     (pad "2" thru_hole circle (at 3.60 0.00) (size 4.20 4.20) (drill 2.20) (layers "*.Cu" "*.Mask") (net 1 "GND") (uuid "b1261fe8-85de-4ea2-a0ba-be18c14fd9c7"))
-    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/J2.step"
+    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/J2.wrl"
       (offset (xyz 0 0 0))
       (scale (xyz 1 1 1))
       (rotate (xyz 0 0 0))
@@ -147,7 +147,7 @@
     (pad "3" thru_hole circle (at 0.00 0.00) (size 2.20 2.20) (drill 1.00) (layers "*.Cu" "*.Mask") (net 5 "+12V") (uuid "4566cdd9-f929-4864-9e95-62efd5807a4a"))
     (pad "4" thru_hole circle (at 7.00 0.00) (size 2.20 2.20) (drill 1.00) (layers "*.Cu" "*.Mask") (net 6 "+5V") (uuid "94b218dd-612d-4758-9ddd-10b01327c6e8"))
     (pad "5" thru_hole circle (at 14.00 0.00) (size 2.20 2.20) (drill 1.00) (layers "*.Cu" "*.Mask") (net 7 "+3V3") (uuid "ce1acbb1-6cbb-4dbc-807c-c0c49d2b0166"))
-    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/U2.step"
+    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/U2.wrl"
       (offset (xyz 0 0 0))
       (scale (xyz 1 1 1))
       (rotate (xyz 0 0 0))
@@ -177,7 +177,7 @@
     (pad "12" thru_hole circle (at 10.16 -2.54) (size 1.80 1.80) (drill 0.90) (layers "*.Cu" "*.Mask") (net 16 "I2C_SCL") (uuid "3111442f-3bdb-49fa-a7af-7b808cfd6624"))
     (pad "13" thru_hole circle (at 10.16 0.00) (size 1.80 1.80) (drill 0.90) (layers "*.Cu" "*.Mask") (net 17 "RF_TRIG") (uuid "d6b4eb7f-3ea6-40ad-9a1d-8b024ad8cab8"))
     (pad "14" thru_hole circle (at 10.16 2.54) (size 1.80 1.80) (drill 0.90) (layers "*.Cu" "*.Mask") (net 1 "GND") (uuid "c7af2a38-913e-4a04-958b-d216ed71f032"))
-    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/U1.step"
+    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/U1.wrl"
       (offset (xyz 0 0 0))
       (scale (xyz 1 1 1))
       (rotate (xyz 0 0 0))
@@ -196,7 +196,7 @@
     (pad "1" thru_hole rect (at -2.54 -2.54) (size 1.80 1.80) (drill 0.90) (layers "*.Cu" "*.Mask") (net 7 "+3V3") (uuid "10b01cca-2973-4f63-b3dd-1f8f9b8c7250"))
     (pad "2" thru_hole circle (at -2.54 0.00) (size 1.80 1.80) (drill 0.90) (layers "*.Cu" "*.Mask") (net 1 "GND") (uuid "4b8d3fee-48f6-452d-b890-2b034ae34d54"))
     (pad "3" thru_hole circle (at -2.54 2.54) (size 1.80 1.80) (drill 0.90) (layers "*.Cu" "*.Mask") (net 17 "RF_TRIG") (uuid "3f4185c5-9e53-4218-9956-a67ba8b0614b"))
-    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/U3.step"
+    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/U3.wrl"
       (offset (xyz 0 0 0))
       (scale (xyz 1 1 1))
       (rotate (xyz 0 0 0))
@@ -216,7 +216,7 @@
     (pad "2" thru_hole circle (at -2.54 -1.27) (size 1.80 1.80) (drill 0.90) (layers "*.Cu" "*.Mask") (net 1 "GND") (uuid "14a11f07-71b8-4404-8273-e95d8fce8c27"))
     (pad "3" thru_hole circle (at -2.54 1.27) (size 1.80 1.80) (drill 0.90) (layers "*.Cu" "*.Mask") (net 16 "I2C_SCL") (uuid "1a22e381-bc43-4377-8e27-c8f344abd406"))
     (pad "4" thru_hole circle (at -2.54 3.81) (size 1.80 1.80) (drill 0.90) (layers "*.Cu" "*.Mask") (net 15 "I2C_SDA") (uuid "8b3f613f-2894-4ad3-adc5-dae8e3ec5f3a"))
-    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/U4.step"
+    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/U4.wrl"
       (offset (xyz 0 0 0))
       (scale (xyz 1 1 1))
       (rotate (xyz 0 0 0))
@@ -236,7 +236,7 @@
     (pad "2" thru_hole circle (at -1.27 0.00) (size 1.80 1.80) (drill 0.90) (layers "*.Cu" "*.Mask") (net 1 "GND") (uuid "42c1556e-c041-4600-9901-4b2ffcdaf70b"))
     (pad "3" thru_hole circle (at 1.27 0.00) (size 1.80 1.80) (drill 0.90) (layers "*.Cu" "*.Mask") (net 8 "ENC_A") (uuid "bfdebbae-9b51-46ed-bfff-bb371eb875c1"))
     (pad "4" thru_hole circle (at 3.81 0.00) (size 1.80 1.80) (drill 0.90) (layers "*.Cu" "*.Mask") (net 9 "ENC_B") (uuid "1bbbefae-03fe-4643-a243-ecf39da0bf95"))
-    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/J3.step"
+    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/J3.wrl"
       (offset (xyz 0 0 0))
       (scale (xyz 1 1 1))
       (rotate (xyz 0 0 0))
@@ -256,7 +256,7 @@
     (pad "2" thru_hole circle (at -1.27 0.00) (size 1.80 1.80) (drill 0.90) (layers "*.Cu" "*.Mask") (net 11 "ESTOP_IN") (uuid "2998586f-8536-4c5c-b60f-032645d7a2e5"))
     (pad "3" thru_hole circle (at 1.27 0.00) (size 1.80 1.80) (drill 0.90) (layers "*.Cu" "*.Mask") (net 7 "+3V3") (uuid "b3e875ab-e360-4c26-8bdc-3bba18475e61"))
     (pad "4" thru_hole circle (at 3.81 0.00) (size 1.80 1.80) (drill 0.90) (layers "*.Cu" "*.Mask") (net 1 "GND") (uuid "df053a17-628c-4aae-b4b2-5f43d2078c57"))
-    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/J4.step"
+    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/J4.wrl"
       (offset (xyz 0 0 0))
       (scale (xyz 1 1 1))
       (rotate (xyz 0 0 0))
@@ -275,7 +275,7 @@
     (pad "1" thru_hole rect (at -2.54 0.00) (size 1.80 1.80) (drill 0.90) (layers "*.Cu" "*.Mask") (net 13 "FOC_PWM") (uuid "76cf0285-f4ad-4f42-a6c1-a83e59b9ac3f"))
     (pad "2" thru_hole circle (at 0.00 0.00) (size 1.80 1.80) (drill 0.90) (layers "*.Cu" "*.Mask") (net 14 "FOC_DIR") (uuid "e2dcb945-740a-4186-ab74-a95c8fe86862"))
     (pad "3" thru_hole circle (at 2.54 0.00) (size 1.80 1.80) (drill 0.90) (layers "*.Cu" "*.Mask") (net 1 "GND") (uuid "55f0feac-7420-4fa7-9cec-6cbd65e61c7b"))
-    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/J5.step"
+    (model "/Users/mohammad/Desktop/iso-19206-pedestrian-target/electrical/kicad/3dmodels/J5.wrl"
       (offset (xyz 0 0 0))
       (scale (xyz 1 1 1))
       (rotate (xyz 0 0 0))

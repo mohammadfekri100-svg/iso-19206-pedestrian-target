@@ -1,0 +1,48 @@
+#VRML V2.0 utf8
+Transform {
+  translation 0.0000 0.0000 1.6535
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.950 0.780 0.050
+          specularColor 0.235 0.235 0.235
+          shininess 0.50
+        }
+      }
+      geometry Box { size 6.1024 3.1890 3.3071 }
+    }
+  ]
+}
+Transform {
+  translation -1.4173 0.0000 3.4646
+  rotation 1 0 0 1.5708
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.880 0.700 0.180
+          specularColor 0.830 0.830 0.830
+          shininess 0.80
+        }
+      }
+      geometry Cylinder { radius 0.7087 height 1.0236 }
+    }
+  ]
+}
+Transform {
+  translation 1.4173 0.0000 3.4646
+  rotation 1 0 0 1.5708
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.880 0.700 0.180
+          specularColor 0.830 0.830 0.830
+          shininess 0.80
+        }
+      }
+      geometry Cylinder { radius 0.7087 height 1.0236 }
+    }
+  ]
+}
