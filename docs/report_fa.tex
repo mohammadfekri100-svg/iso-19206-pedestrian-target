@@ -66,6 +66,17 @@
   \fcolorbox{navy}{softbg}{\usebox{\engboxsave}}\par\medskip
 }
 
+\newcommand{\figanalysis}[4]{%
+  \par\smallskip\noindent
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+    \item \textbf{\color{navy} چرایی حضور شکل:} #1
+    \item \textbf{\color{navy} تشریح اجزای بصری:} #2
+    \item \textbf{\color{navy} قرائت داده‌ها و روندها:} #3
+    \item \textbf{\color{tealeng} نتیجه‌گیری مهندسی:} #4
+  \end{itemize}\par\medskip
+}
+
 \begin{document}
 
 % ==================== صفحه جلد ====================
@@ -135,6 +146,7 @@ Four actuation architectures---hip-only linkage per Clause~D.1 preference (\text
 \input{fa_chapters/ch03_cad_mechanical}
 \input{fa_chapters/ch04_optimization_dynamics}
 \input{fa_chapters/ch05_cv_validation}
+\input{fa_chapters/ch05b_electrical_iran_cost}
 \input{fa_chapters/ch06_conclusion_roadmap}
 
 \end{document}
