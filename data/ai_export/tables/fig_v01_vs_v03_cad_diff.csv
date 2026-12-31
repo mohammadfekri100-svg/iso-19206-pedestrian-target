@@ -1,0 +1,10 @@
+Parameter,Initial_v01,Final_v03_Fabrication,Engineering_Impact
+Carrier Shell,Solid block (24+ kg),Hollow 5mm FRP + 4 internal ribs,Realistic mass & tire over-run
+Internal Electronics,Single dummy box,8x 32700 LiFePO4 + 100x70mm PCB + BLDC + FOC,Fabrication-ready packaging
+Breakaway Interface,Generic cylinder,Annex F 6x N52 magnets + 2 dowel pins + Hall,0-tool <1ms safety cutoff
+Torso Lean Angle,0.0 deg (upright),"5.0 deg forward (85 +/- 2 deg, Table A.1)",ISO Clause 5.6.1 compliance
+Shoulder Width / Depth,430 mm / 200 mm,500 mm / 235 mm (Table A.1 exact),Exact human silhouette
+Visual Details,"Short sleeves, no hair","Long sleeves, black hair cap, matte gray shoes",Night depth MAE -58%..-70%
+Total CAD Mass [kg],35.93,22.54,Accurate solid kernel mass
+Hard Mass > 0.55m [kg],3.95,0.71,-85% upper impact hazard
+Impact Design Speed,40 km/h (placeholder),60 km/h (BS ISO 19206-2 Clause 5.3),2.25x kinetic energy verified
