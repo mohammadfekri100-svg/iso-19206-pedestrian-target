@@ -1,0 +1,8 @@
+ref,component,spec,qty,unit_toman,total_toman,subsystem
+E1,"8S LiFePO4 32700 Battery Pack (25.6V, 6Ah)",8x Orion 32700,8,1200000,9600000,Power Storage
+E2,8S 40A LiFePO4 BMS (Over-current/Under-volt),Daly/Generic 8S 40A,1,1850000,1850000,Battery Safety
+E3,24V High-Torque BLDC Drive Motor,24V 250W BLDC,1,4764000,4764000,Carrier Drive
+E4,BLDC FOC / ESC Motor Driver (24V 30A),VESC/FOC 24V,1,4500000,4500000,Motor Control
+E5,Main Microcontroller Module,ESP32-S3-N16R8,1,2485000,2485000,Compute / PID
+E6,Custom 2-Layer PCB (100x70mm) + Bucks + Relay,FR4 1.6mm 2oz,1,3200000,3200000,Power/Signal PCB
+E7,Encoder (1024 CPR) + IMU + LoRa RF + E-Stop + Hall,Sensor/Safety Kit,1,3800000,3800000,Sensing & Safety

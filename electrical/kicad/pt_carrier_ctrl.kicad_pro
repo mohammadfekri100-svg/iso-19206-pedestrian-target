@@ -1,0 +1,19 @@
+{
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_track_width": 0.25,
+        "min_clearance": 0.25
+      }
+    }
+  },
+  "meta": {
+    "filename": "pt_carrier_ctrl.kicad_pro",
+    "version": 1
+  },
+  "text_variables": {
+    "PROJECT": "ISO 19206-2 PT Carrier Controller",
+    "REV": "1.0",
+    "SIZE_MM": "100x70"
+  }
+}
