@@ -1,0 +1,111 @@
+{
+  "generated_utc": "2026-12-31T16:22:37.446916+00:00",
+  "project": {
+    "project_name": "PT-Breakaway-Simulator",
+    "source_document": "ISO 19206-2:2018 Review Pack v03",
+    "mechanism": "mechA_hip",
+    "dimensions": {
+      "carrier_length_m": 0.76,
+      "carrier_width_m": 0.52,
+      "carrier_height_m": 0.065,
+      "shell_wall_m": 0.005,
+      "ramp_angle_deg": 18.0,
+      "total_height_m": 1.8,
+      "hip_height_m": 0.923,
+      "thigh_length_m": 0.3978,
+      "shin_length_m": 0.3852,
+      "torso_height_m": 0.517,
+      "torso_depth_m": 0.235,
+      "torso_lean_deg": 5.0,
+      "head_height_m": 0.26,
+      "head_width_m": 0.17,
+      "upper_arm_length_m": 0.3,
+      "lower_arm_length_m": 0.28,
+      "shoulder_half_width_m": 0.25
+    },
+    "masses": {
+      "carrier_total_kg": 16.39,
+      "dummy_only_kg": 6.15,
+      "total_kg": 22.54,
+      "mast_kg": 0.454
+    },
+    "connector": {
+      "magnet_count": 6,
+      "dowel_pin_count": 2,
+      "hall_sensor_count": 1,
+      "magnet_grade_as_reported": "N52"
+    }
+  },
+  "audit_counts": {
+    "PASS": 6,
+    "REVIEW": 3,
+    "FAIL": 0
+  },
+  "overall_status": "REVIEW",
+  "scope_note": "Specification and bookkeeping audit only; no collision, trajectory, release-force, or connector-strength simulation.",
+  "checks": [
+    {
+      "check_id": "MASS-001",
+      "category": "mass",
+      "status": "PASS",
+      "summary": "Carrier + dummy mass consistency",
+      "detail": "16.390 + 6.150 = 22.540 kg; stated total = 22.540 kg."
+    },
+    {
+      "check_id": "GEO-001",
+      "category": "geometry",
+      "status": "PASS",
+      "summary": "Dimensions are finite and positive",
+      "detail": "Invalid fields: none"
+    },
+    {
+      "check_id": "GEO-002",
+      "category": "geometry",
+      "status": "PASS",
+      "summary": "Shell thickness is smaller than carrier height",
+      "detail": "Wall = 5.0 mm; carrier height = 65.0 mm."
+    },
+    {
+      "check_id": "GEO-003",
+      "category": "geometry",
+      "status": "PASS",
+      "summary": "Ramp angle is within a broad bookkeeping range",
+      "detail": "Recorded ramp angle = 18.00 deg. This check does not establish ramp strength or safe operation."
+    },
+    {
+      "check_id": "GEO-004",
+      "category": "geometry",
+      "status": "PASS",
+      "summary": "Hip reference is below total height",
+      "detail": "Hip datum = 0.9230 m; overall height = 1.8000 m."
+    },
+    {
+      "check_id": "CON-001",
+      "category": "connector_inventory",
+      "status": "PASS",
+      "summary": "Connector component inventory is populated",
+      "detail": "Magnets=6, dowel pins=2, Hall sensors=1. Inventory only; no release-force or strength inference is made."
+    },
+    {
+      "check_id": "EVID-001",
+      "category": "evidence",
+      "status": "REVIEW",
+      "summary": "Magnet force-distance characterization is not supplied",
+      "detail": "The source brief does not provide a verified force-distance curve, test method, uncertainty, or validated release threshold."
+    },
+    {
+      "check_id": "EVID-002",
+      "category": "evidence",
+      "status": "REVIEW",
+      "summary": "Material allowables and joint test data are not supplied",
+      "detail": "Material grades, certified allowables, manufacturing tolerances, and repeatable connector test results require controlled evidence."
+    },
+    {
+      "check_id": "EVID-003",
+      "category": "evidence",
+      "status": "REVIEW",
+      "summary": "Standards conformity is not established by this program",
+      "detail": "This script checks recorded data consistency only. It is not a standards interpretation, certification, or compliance assessment."
+    }
+  ]
+}
