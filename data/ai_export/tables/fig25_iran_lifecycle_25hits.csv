@@ -1,0 +1,5 @@
+mechanism,n_hits,init_mech_mtoman,init_elec_mtoman,init_total_mtoman,spare_per_hit_mtoman,labor_per_hit_mtoman,repair_spare_25hits_mtoman,repair_labor_25hits_mtoman,labor_share_of_repair_pct,lifecycle_25hits_mtoman
+mechA_hip,25,37.0,30.2,67.2,1.521,0.0142,38.03,0.36,0.93,105.58
+mechB,25,44.17,30.2,74.37,2.118,0.0284,52.95,0.71,1.32,128.03
+mechA,25,44.3,30.2,74.5,2.212,0.0331,55.3,0.83,1.48,130.63
+mechC,25,30.2,56.8,87.0,7.377,0.0663,184.43,1.66,0.89,273.08

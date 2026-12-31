@@ -1,0 +1,16 @@
+id,mechanism,item,category,qty,unit_toman,total_toman,p_fail_per_60kmh_hit,expected_spare_per_hit_toman
+1,mechA_hip,پک باتری 8S LiFePO4 32700 (۸ سلول),Electrical,8,1200000,9600000,0.005,48000
+2,mechA_hip,برد محافظ BMS 8S 40A,Electrical,1,1850000,1850000,0.005,9250
+3,mechA_hip,موتور براشلس ۲۴ ولت پرگشتاور (داخل ارابه),Electrical,1,4764000,4764000,0.005,23820
+4,mechA_hip,درایور موتور BLDC / FOC,Electrical,1,4500000,4500000,0.01,45000
+5,mechA_hip,میکروکنترلر ESP32-S3-N16R8,Electrical,1,2485000,2485000,0.005,12425
+6,mechA_hip,برد PCB اختصاصی ۲ لایه + رگولاتور و رله,Electrical,1,3200000,3200000,0.008,25600
+7,mechA_hip,انکودر + IMU + رادیو + کلید E-Stop و سنسور Hall,Electrical,1,3800000,3800000,0.015,57000
+8,mechA_hip,پوسته توخالی کامپوزیت FRP ارابه (ضخامت ۵ میلی‌متر),Mechanical,1,12500000,12500000,0.01,125000
+9,mechA_hip,چرخ‌های PU و بلبرینگ 608ZZ ارابه,Mechanical,1,2400000,2400000,0.015,36000
+10,mechA_hip,دکل پشتی فایبرگلاس و پایه اتصال,Mechanical,1,1800000,1800000,0.04,72000
+11,mechA_hip,فوم بدنه EPP/PE و برش CNC,Mechanical,1,5200000,5200000,0.08,416000
+12,mechA_hip,اسکلت لوله‌ای فایبرگلاس توخالی,Mechanical,1,3600000,3600000,0.05,180000
+13,mechA_hip,مجموعه اتصالات جداشونده (مغناطیسی / پین برشی),Mechanical,1,4200000,4200000,0.04,168000
+14,mechA_hip,پوشش استاندارد پیوست B (تی‌شرت، جین، مو، کفش),Mechanical,1,2800000,2800000,0.06,168000
+15,mechA_hip,لنگ و میله رابط آلومینیومی فقط ران (ISO D.1),Transmission,1,4500000,4500000,0.03,135000

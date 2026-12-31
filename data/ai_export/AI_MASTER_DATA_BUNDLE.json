@@ -763,5 +763,63 @@
     ],
     "static_control_S6_mean_det_pct": 16.3,
     "static_control_S6_mean_conf": 0.347
+  },
+  "iran_cost_model_1405": {
+    "labor_monthly_toman": 25000000,
+    "labor_hourly_toman": 142045,
+    "summary_25_hits_mtoman": [
+      {
+        "mechanism": "mechA_hip",
+        "n_hits": 25,
+        "init_mech_mtoman": 37.0,
+        "init_elec_mtoman": 30.2,
+        "init_total_mtoman": 67.2,
+        "spare_per_hit_mtoman": 1.521,
+        "labor_per_hit_mtoman": 0.0142,
+        "repair_spare_25hits_mtoman": 38.03,
+        "repair_labor_25hits_mtoman": 0.36,
+        "labor_share_of_repair_pct": 0.93,
+        "lifecycle_25hits_mtoman": 105.58
+      },
+      {
+        "mechanism": "mechB",
+        "n_hits": 25,
+        "init_mech_mtoman": 44.17,
+        "init_elec_mtoman": 30.2,
+        "init_total_mtoman": 74.37,
+        "spare_per_hit_mtoman": 2.118,
+        "labor_per_hit_mtoman": 0.0284,
+        "repair_spare_25hits_mtoman": 52.95,
+        "repair_labor_25hits_mtoman": 0.71,
+        "labor_share_of_repair_pct": 1.32,
+        "lifecycle_25hits_mtoman": 128.03
+      },
+      {
+        "mechanism": "mechA",
+        "n_hits": 25,
+        "init_mech_mtoman": 44.3,
+        "init_elec_mtoman": 30.2,
+        "init_total_mtoman": 74.5,
+        "spare_per_hit_mtoman": 2.212,
+        "labor_per_hit_mtoman": 0.0331,
+        "repair_spare_25hits_mtoman": 55.3,
+        "repair_labor_25hits_mtoman": 0.83,
+        "labor_share_of_repair_pct": 1.48,
+        "lifecycle_25hits_mtoman": 130.63
+      },
+      {
+        "mechanism": "mechC",
+        "n_hits": 25,
+        "init_mech_mtoman": 30.2,
+        "init_elec_mtoman": 56.8,
+        "init_total_mtoman": 87.0,
+        "spare_per_hit_mtoman": 7.377,
+        "labor_per_hit_mtoman": 0.0663,
+        "repair_spare_25hits_mtoman": 184.43,
+        "repair_labor_25hits_mtoman": 1.66,
+        "labor_share_of_repair_pct": 0.89,
+        "lifecycle_25hits_mtoman": 273.08
+      }
+    ]
   }
 }
