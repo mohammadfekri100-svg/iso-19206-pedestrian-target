@@ -14,6 +14,11 @@
 
 </div>
 
+<p align="center">
+  <img src="docs/figures/hero_photoreal_v03.png" alt="ISO 19206 Pedestrian Target Preview" width="820" />
+</p>
+
+
 ---
 
 ## Overview
